@@ -1,4 +1,5 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="MPWJBG4Z3559fo4kfVNjprYd7njqGzLxVZPPvD5yI7U" />
 <title>MTAANI TV - TRUE LIVE</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5278728730786811" crossorigin="anonymous"></script>
@@ -22,7 +23,7 @@ header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-b
 #liveBadge{position:absolute;top:12px;left:12px;background:red;color:#fff;padding:5px 14px;border-radius:20px;font-weight:900;font-size:13px;z-index:20;display:none;animation:blink 1s infinite}
 #playNowBadge{position:absolute;top:12px;right:12px;background:#00ff00;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;z-index:30;display:none;animation:blink 1s infinite}
 #tiktokBtn{position:absolute;top:56px;right:12px;left:auto;background:linear-gradient(90deg,#000,#ff0050);color:#fff;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:1.5px solid #fff;width:auto}
-#tiktokBtn b{background:#fff;color:#000;padding:4px 10px;border-radius:15px;font-size:11px}
+#fifaBtn{position:absolute;top:56px;left:12px;background:#38bdf8;color:#000;padding:7px 16px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:2px solid #fff;box-shadow:0 0 15px rgba(56,189,248,0.7)}
 </style></head><body>
 <header><b>MTAANI <span>TV</span></b><span class="badge" id="badge">● LIVE</span></header>
 <div id="wrap">
@@ -30,14 +31,16 @@ header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-b
 <div id="liveWrap"><div id="liveBg"></div><div id="liveVdo"></div><div id="aiView"><video id="aiCity" loop muted autoplay playsinline></video><div style="padding:15px;background:linear-gradient(transparent,#001a44);border-top:3px solid #ffcc00"><h2 id="aiText" style="color:#fff;font-size:14px">MTAANI TV AI LIVE</h2></div></div></div>
 <div id="liveBadge">🔴 TRUE LIVE</div>
 <div id="playNowBadge">▶️ PLAY NOW</div>
+<!-- ONE FIFA LINK ADDED HERE - YOUR REQUEST -->
+<a id="fifaBtn" href="https://www.plus.fifa.com/" target="_blank">⚽ FIFA+ FREE LIVE</a>
 <a id="tiktokBtn" href="https://www.tiktok.com/@mtaani_tv/live" target="_blank"><span>🔴 TIKTOK LIVE</span><b>LIVE ▶️</b></a>
 <div id="clock">00:00:00</div>
-<div id="unmuteBtn" onclick="unmuteNow()" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffcc00;color:#000;padding:12px 22px;border-radius:30px;font-weight:900;font-size:16px;z-index:99;cursor:pointer;border:3px solid #000;box-shadow:0 0 20px rgba(0,0,0,0.8);">🔊 TAP KUWASHA SAUTI</div>
+<div id="unmuteBtn" onclick="unmuteNow()" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffcc00;color:#000;padding:12px 22px;border-radius:30px;font-weight:900;font-size:16px;z-index:99;cursor:pointer;border:3px solid #000;box-shadow:0 0 20px rgba(0,0,0,0.8);">🔊 TAP TO UNMUTE</div>
 </div>
 <div id="progress"><b id="ptext">0%</b><div id="pbar"></div></div>
 <div class="bar"><span id="title">MTAANI TV LIVE...</span><span id="count">LIVE</span></div>
 <div id="tick"><span id="ticker">MTAANI TV TRUE LIVE 24/7 | TILL 3624692 | 0751 768763</span></div>
-<div id="ad-box"><h2 id="adT">📢 TANGAZA HAPA!</h2><p id="adM">Watu 1000+ LIVE</p><span id="adC" style="background:#000;color:#ffcc00;padding:5px 12px;border-radius:20px;margin-top:8px;display:inline-block">💰 TILL: 3624692</span></div>
+<div id="ad-box"><h2 id="adT">📢 ADVERTISE HERE!</h2><p id="adM">1000+ LIVE Viewers</p><span id="adC" style="background:#000;color:#ffcc00;padding:5px 12px;border-radius:20px;margin-top:8px;display:inline-block">💰 TILL: 3624692</span></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 function extractID(t){if(!t)return null;t=t.trim();if(/^[a-zA-Z0-9_-]{11}$/.test(t))return t;let m=t.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);if(m)return m[1];try{let u=new URL(t);let v=u.searchParams.get('v');if(v&&v.length===11)return v;}catch{}let x=t.match(/[a-zA-Z0-9_-]{11}/);return x?x[0]:null;}
@@ -108,8 +111,8 @@ function startPublicLive(data){
  document.getElementById('badge').innerText='● TRUE LIVE 3HRS';
  document.getElementById('badge').style.background='#00b300';
  document.getElementById('badge').style.color='#fff';
- document.getElementById('title').innerText='🔴 TRUE LIVE - WOTE PAMOJA';
- document.getElementById('ticker').innerText='🔴 TRUE LIVE - WOTE PAMOJA - 3HRS | TILL 3624692';
+ document.getElementById('title').innerText='🔴 TRUE LIVE - EVERYONE TOGETHER';
+ document.getElementById('ticker').innerText='🔴 TRUE LIVE - EVERYONE TOGETHER - 3HRS | TILL 3624692';
  document.getElementById('count').innerText='LIVE 3HRS';
  document.getElementById('pbar').style.width='100%';
  document.getElementById('ptext').innerText='LIVE';
@@ -141,6 +144,6 @@ function goNext(){if(isLiveMode||isPlayNowMode)return;try{_lastIdx++;if(_lastIdx
 function updateClock(){let now=new Date();document.getElementById('clock').innerText=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0')}setInterval(updateClock,1000);updateClock();
 document.addEventListener('click',()=>{unmuteNow()});
 document.addEventListener('touchstart',()=>{unmuteNow()},{once:true});
-async function loadAds(){let ads=[];try{let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();if(Array.isArray(d)&&d.length>0)ads=d}catch{}if(!ads.length)ads=[{title:'📢 TANGAZA HAPA!',msg:'Watu 1000+ LIVE',contact:'💰 TILL: 3624692'}];let i=0;function show(){let a=ads[i%ads.length];document.getElementById('adT').innerText=a.title;document.getElementById('adM').innerText=a.msg;document.getElementById('adC').innerText=a.contact;i++}show();setInterval(show,5000)}loadAds();
+async function loadAds(){let ads=[];try{let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();if(Array.isArray(d)&&d.length>0)ads=d}catch{}if(!ads.length)ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];let i=0;function show(){let a=ads[i%ads.length];document.getElementById('adT').innerText=a.title;document.getElementById('adM').innerText=a.msg;document.getElementById('adC').innerText=a.contact;i++}show();setInterval(show,5000)}loadAds();
 </script>
 </body></html>
