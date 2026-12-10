@@ -23,11 +23,7 @@ header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-b
 #playNowBadge{position:absolute;top:12px;right:12px;background:#00ff00;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;z-index:30;display:none;animation:blink 1s infinite}
 #tiktokBtn{position:absolute;top:56px;right:12px;left:auto;background:linear-gradient(90deg,#000,#ff0050);color:#fff;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:1.5px solid #fff;width:auto}
 #fifaBtn{position:absolute;top:56px;left:12px;background:#38bdf8;color:#000;padding:7px 16px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:2px solid #fff;box-shadow:0 0 15px rgba(56,189,248,0.7)}
-</style><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff6600">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-192.png">
-</head><body>
+</style></head><body>
 <header><b>ORIVOCLASS <span>TS</span></b><span class="badge" id="badge">● LIVE</span></header>
 <div id="wrap">
 <div id="player"></div>
@@ -66,7 +62,8 @@ async function getVideos(){
   try{
     let r=await fetch(BASE+'videos.json?v='+Date.now(),{cache:'no-store'});
     let d=await r.json();
-    let f=d.map(v=>{ let raw=v.id||v.url||''; let id=extractID(raw); if(!id) return null; return {id:id, raw:raw, title:v.title||'ORIVOCLASS TS'}; }).filter(Boolean);
+    let f=d.map(v=>{ let raw=v.id||v.url||''; let id=extractID(raw); if(!id) return null; let dur=parseInt(v.duration)||0; if(dur>0) durCache[id]=dur; return {id:id, raw:raw, title:v.title||'ORIVOCLASS TS', dur:dur}; }).filter(Boolean);
+    if(f.some(x=>x.dur>0)) saveDur();
     if(f.length){ dbg('videos.json: '+f.length+' items, first '+f[0].id); return f; }
     dbg('videos.json is empty');
   }catch(e){ dbg('videos.json NOT loaded from '+BASE+' : '+e); }
@@ -113,7 +110,8 @@ function loadNow(id, seek, title){
   if(!player||!playerReady) return;
   curId=id; lastT=-1; lastMove=Date.now(); bad=0;
   setTitle(title||'ORIVOCLASS TS');
-  try{ player.loadVideoById({videoId:id, startSeconds:Math.max(0, seek||0)}); }catch(e){}
+  const start = (seek||0) < 3 ? 0 : seek;   // a video that has just started plays from its first second
+  try{ player.loadVideoById({videoId:id, startSeconds:start}); }catch(e){}
 }
 
 function playNow(v){
@@ -292,5 +290,4 @@ async function loadAds(){
 }
 loadAds();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body></html>
