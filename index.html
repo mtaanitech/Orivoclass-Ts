@@ -23,7 +23,11 @@ header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-b
 #playNowBadge{position:absolute;top:12px;right:12px;background:#00ff00;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;z-index:30;display:none;animation:blink 1s infinite}
 #tiktokBtn{position:absolute;top:56px;right:12px;left:auto;background:linear-gradient(90deg,#000,#ff0050);color:#fff;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:1.5px solid #fff;width:auto}
 #fifaBtn{position:absolute;top:56px;left:12px;background:#38bdf8;color:#000;padding:7px 16px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:2px solid #fff;box-shadow:0 0 15px rgba(56,189,248,0.7)}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6600">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body>
 <header><b>ORIVOCLASS <span>TS</span></b><span class="badge" id="badge">● LIVE</span></header>
 <div id="wrap">
 <div id="player"></div>
@@ -144,4 +148,5 @@ document.addEventListener('click',()=>{unmuteNow()});
 document.addEventListener('touchstart',()=>{unmuteNow()},{once:true});
 async function loadAds(){let ads=[];try{let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();if(Array.isArray(d)&&d.length>0)ads=d}catch{}if(!ads.length)ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];let i=0;function show(){let a=ads[i%ads.length];document.getElementById('adT').innerText=a.title;document.getElementById('adM').innerText=a.msg;document.getElementById('adC').innerText=a.contact;i++}show();setInterval(show,5000)}loadAds();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body></html>
