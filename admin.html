@@ -38,7 +38,11 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 .upload-btn{background:#111c44!important;border:2px solid #ffcc00!important;color:#ffcc00!important;font-size:11px!important;padding:10px 6px!important}
 .upload-btn.active{background:#00ff00!important;color:#000!important;border-color:#00ff00!important}
 .ai-item{background:#111;padding:10px;border-radius:10px;margin:6px 0;border:1px solid #333;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6600">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body>
 <h1>📺 ORIVOCLASS TS - FINAL KILLER BOX + AI STUDIO</h1>
 <div class="card" style="border:3px solid #ffcc00;background:#000">
 <button onclick="window.open('https://mtaanitech.github.io/Orivoclass-Ts/','_blank')" style="background:#ffcc00;color:#000">📺 OPEN PUBLIC TV</button>
@@ -552,4 +556,5 @@ function startLive(){ let container=document.getElementById('jitsiContainer'); l
 function startLiveCat(cat){openVCat(cat,'vc-'+cat);showTab('live','btn-live');currentRoom="OrivoclassTS-"+cat.toUpperCase()+"-"+Date.now();localStorage.setItem('live_room',currentRoom);startLive();}
 async function pushLiveStatus(isLive){ tvLiveActive=isLive; let room=localStorage.getItem('live_room')||currentRoom; let data={live:isLive, room:room, vdo_push:`https://vdo.ninja/?push=${room}&webcam&autostart`, vdo_view:`https://vdo.ninja/?view=${room}&cleanoutput&transparent&noheader`, type:"vdo-ninja", bg:currentBg, hostFeatured:hostFeatured, guests:guests, time:Date.now(), endTime:isLive?liveEndTime:0}; if(isLive &&!liveEndTime){ start3hrTimer(); data.endTime=liveEndTime; } let ok=await pushFile('live.json', JSON.stringify(data,null,2)); document.getElementById('liveMsg').innerHTML=isLive?'<span class="ok">🔴 LIVE IS ON FOR TV!</span>':'<span class="ok">⏹️ LIVE IS OFF</span>'; if(!isLive){clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);document.getElementById('liveTimerDisplay').style.display='none';localStorage.removeItem('live_end');} return ok; }
 async function clearAllBundles(){ if(!confirm('DELETE ALL BUNDLES?')) return; videos=[]; Object.keys(videosByCat).forEach(c=>videosByCat[c]=[]); localStorage.setItem('orivo_videos','[]'); Object.keys(videosByCat).forEach(c=>localStorage.setItem('orivo_videos_'+c,'[]')); renderVideos(); Object.keys(videosByCat).forEach(c=>renderVideosCat(c)); let empty='[{"id":"4EDkfksVFdE","title":"ORIVOCLASS TS LIVE","duration":300}]'; document.getElementById('out').value=empty; let ok=await pushFile('videos.json',empty); if(ok){ alert('✅ ALL BUNDLES DELETED!'); } }
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body></html>
