@@ -49,6 +49,9 @@ function extractID(t){if(!t)return null;t=t.trim();if(/^[a-zA-Z0-9_-]{11}$/.test
 
 // ---- Shared clock: every viewer computes the same video and the same second from Date.now() ----
 const LOOP_START=new Date('2025-01-01T00:00:00Z').getTime();
+const BASE=location.pathname.indexOf('/webapp/')>=0?'../':'./';
+const DEBUG=/[?&]debug=1/.test(location.search);
+function dbg(m){ if(!DEBUG) return; let d=document.getElementById('dbg'); if(!d){ d=document.createElement('div'); d.id='dbg'; d.style.cssText='position:fixed;left:4px;bottom:4px;z-index:999;background:rgba(0,0,0,.85);color:#0f0;font:11px monospace;padding:4px 6px;border-radius:4px;max-width:95%;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(d); } d.textContent=m; }
 const DUR_KEY='orivo_durations_v2';
 let durCache={}; try{durCache=JSON.parse(localStorage.getItem(DUR_KEY)||'{}')||{};}catch(e){durCache={};}
 const badIds=new Set();
@@ -61,11 +64,12 @@ function lenOf(id){ return durCache[id]>0 ? durCache[id] : 300; }
 
 async function getVideos(){
   try{
-    let r=await fetch('videos.json?v='+Date.now(),{cache:'no-store'});
+    let r=await fetch(BASE+'videos.json?v='+Date.now(),{cache:'no-store'});
     let d=await r.json();
     let f=d.map(v=>{ let raw=v.id||v.url||''; let id=extractID(raw); if(!id) return null; return {id:id, raw:raw, title:v.title||'ORIVOCLASS TS'}; }).filter(Boolean);
-    if(f.length) return f;
-  }catch(e){}
+    if(f.length){ dbg('videos.json: '+f.length+' items, first '+f[0].id); return f; }
+    dbg('videos.json is empty');
+  }catch(e){ dbg('videos.json NOT loaded from '+BASE+' : '+e); }
   return [{id:'4EDkfksVFdE', raw:'4EDkfksVFdE', title:'ORIVOCLASS TS'}];
 }
 
@@ -146,6 +150,7 @@ function tick(){
   let st=-1, t=0, d=0;
   try{ st=player.getPlayerState(); t=player.getCurrentTime(); d=player.getDuration(); }catch(e){}
   if(d>0 && curId===pos.id && !(durCache[curId]>0)){ durCache[curId]=Math.round(d); saveDur(); }
+  dbg('on air: '+pos.id+' at '+Math.round(pos.seek)+'s | player state '+st+' | current '+curId);
   if(pos.id!==curId){ loadNow(pos.id, pos.seek, pos.title); return; }
 
   const now=Date.now();
@@ -168,7 +173,7 @@ function tick(){
 
 async function checkLive(){
   try{
-    let r=await fetch('live.json?v='+Date.now(),{cache:'no-store'});
+    let r=await fetch(BASE+'live.json?v='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw 'no live';
     let d=await r.json();
     if(d.live) startPublicLive(d); else { if(isLiveMode) stopPublicLive(); }
@@ -259,7 +264,8 @@ function onYouTubeIframeAPIReady(){
   player=new YT.Player('player',{playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,fs:0,disablekb:1,iv_load_policy:3},events:{
     onReady:()=>{ playerReady=true; tick(); },
     onStateChange:e=>{ if(e.data===0 && isPlayNowMode) endPlayNow(); },
-    onError:()=>{
+    onError:e=>{
+      dbg('YouTube error '+e.data+' on '+curId+' (2=bad id, 100=removed, 101/150=not allowed on other sites)');
       if(curId){ badIds.add(curId); curId=''; }
       if(isPlayNowMode) endPlayNow(); else tick();
     }
@@ -278,7 +284,7 @@ document.addEventListener('touchstart',()=>{ unmuteNow(); },{once:true});
 
 async function loadAds(){
   let ads=[];
-  try{ let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'}); let d=await r.json(); if(Array.isArray(d)&&d.length>0) ads=d; }catch{}
+  try{ let r=await fetch(BASE+'ads.json?v='+Date.now(),{cache:'no-store'}); let d=await r.json(); if(Array.isArray(d)&&d.length>0) ads=d; }catch{}
   if(!ads.length) ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];
   let i=0;
   function show(){ let a=ads[i%ads.length]; document.getElementById('adT').innerText=a.title; document.getElementById('adM').innerText=a.msg; document.getElementById('adC').innerText=a.contact; i++; }
