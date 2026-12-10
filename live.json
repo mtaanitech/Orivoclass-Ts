@@ -4,9 +4,9 @@
   "vdo_push": "https://vdo.ninja/?push=OrivoclassTS-Live-Show&webcam&autostart",
   "vdo_view": "https://vdo.ninja/?view=OrivoclassTS-Live-Show&cleanoutput&transparent&noheader",
   "type": "vdo-ninja",
-  "bg": "",
+  "bg": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600",
   "hostFeatured": true,
   "guests": [],
-  "time": 1796921703018,
+  "time": 1796921823516,
   "endTime": 0
 }
