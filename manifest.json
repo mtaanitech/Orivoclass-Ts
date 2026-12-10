@@ -1,10 +1,14 @@
 {
-  "name": "MTAANI TV - TRUE LIVE 24/7",
-  "short_name": "MTAANI TV",
-  "description": "MTAANI TV - LIVE 24/7 - News, Bizz, Mchezo, Music, Drama",
-  "start_url": "/",
+  "name": "Orivoclass TS - TRUE LIVE 24/7",
+  "short_name": "Orivoclass TS",
+  "description": "Orivoclass TS - LIVE 24/7 - News, Bizz, Sports, Music, Drama",
+  "start_url": "./orivoclass-ts-index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#ffcc00",
-  "icons": [{"src": "./logo.png","sizes": "512x512","type": "image/png","purpose": "any maskable"}]
+  "background_color": "#050a1f",
+  "theme_color": "#ff6600",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
 }
