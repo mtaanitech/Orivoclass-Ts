@@ -46,30 +46,141 @@ header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-b
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 function extractID(t){if(!t)return null;t=t.trim();if(/^[a-zA-Z0-9_-]{11}$/.test(t))return t;let m=t.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);if(m)return m[1];try{let u=new URL(t);let v=u.searchParams.get('v');if(v&&v.length===11)return v;}catch{}let x=t.match(/[a-zA-Z0-9_-]{11}/);return x?x[0]:null;}
-let player,list=[],isLiveMode=false,isPlayNowMode=false,lastVideoId="",_lastIdx=-1,playNowVideo=null;const LOOP_START=new Date('2025-01-01T00:00:00Z').getTime();
-async function getVideos(){try{let r=await fetch('videos.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();let f=d.map(v=>{let raw=v.id||v.url||'';let vid=extractID(raw);if(!vid)return null;return{id:vid,raw:raw,dur:parseInt(v.duration)||300,title:v.title||'ORIVOCLASS TS'}}).filter(v=>v!==null);if(f.length>0)return f;}catch(e){}return[{id:'4EDkfksVFdE',dur:300,title:'ORIVOCLASS TS'}];}
-function getLivePos(total){return Math.floor((Date.now()-LOOP_START)/1000)%total}
-function findV(pos){let a=0;for(let i=0;i<list.length;i++){if(pos<a+list[i].dur)return{index:i,seek:pos-a,start:a};a+=list[i].dur}return{index:0,seek:0,start:0}}
-function playEntry(idx,seek){if(!list[idx])return;try{player.loadVideoById({videoId:list[idx].id,startSeconds:seek||0})}catch{}}
-function playPlayNow(v){try{player.loadVideoById({videoId:v.id,startSeconds:0});setTimeout(()=>{try{player.unMute();player.setVolume(100);player.playVideo();var b=document.getElementById('unmuteBtn');if(b) b.style.display='none';}catch{}},1000)}catch{}}
-function updateUI(idx){if(!list[idx]||isLiveMode)return;document.getElementById('title').innerText=list[idx].title;document.getElementById('ticker').innerText=list[idx].title.toUpperCase()+" | ORIVOCLASS TS TRUE LIVE | TILL 3624692"}
-function updateUIFromVideo(v){document.getElementById('title').innerText=v.title;document.getElementById('ticker').innerText=v.title.toUpperCase()+" | ORIVOCLASS TS TRUE LIVE | TILL 3624692"}
+
+// ---- Shared clock: every viewer computes the same video and the same second from Date.now() ----
+const LOOP_START=new Date('2025-01-01T00:00:00Z').getTime();
+const DUR_KEY='orivo_durations_v2';
+let durCache={}; try{durCache=JSON.parse(localStorage.getItem(DUR_KEY)||'{}')||{};}catch(e){durCache={};}
+const badIds=new Set();
+let player=null, playerReady=false, list=[], lastRaw='';
+let isLiveMode=false, isPlayNowMode=false, playNowVideo=null;
+let curId='', lastT=-1, lastMove=Date.now(), lastFix=0, bad=0, probing=false;
+
+function saveDur(){ try{ localStorage.setItem(DUR_KEY, JSON.stringify(durCache)); }catch(e){} }
+function lenOf(id){ return durCache[id]>0 ? durCache[id] : 300; }
+
+async function getVideos(){
+  try{
+    let r=await fetch('videos.json?v='+Date.now(),{cache:'no-store'});
+    let d=await r.json();
+    let f=d.map(v=>{ let raw=v.id||v.url||''; let id=extractID(raw); if(!id) return null; return {id:id, raw:raw, title:v.title||'ORIVOCLASS TS'}; }).filter(Boolean);
+    if(f.length) return f;
+  }catch(e){}
+  return [{id:'4EDkfksVFdE', raw:'4EDkfksVFdE', title:'ORIVOCLASS TS'}];
+}
+
+// Learns the real length of one video with a hidden player. Cached on the device, so it is only done once.
+function probeLength(id){
+  return new Promise(resolve=>{
+    if(!window.YT || !YT.Player){ resolve(); return; }
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px';
+    document.body.appendChild(host);
+    let p=null, done=false;
+    const finish=()=>{ if(done) return; done=true; try{ p && p.destroy(); }catch(e){} host.remove(); resolve(); };
+    p=new YT.Player(host,{width:1,height:1,videoId:id,playerVars:{mute:1,controls:0},events:{
+      onStateChange:e=>{ if(e.data===1||e.data===5){ const d=p.getDuration(); if(d>0){ durCache[id]=Math.round(d); saveDur(); } finish(); } },
+      onError:()=>{ badIds.add(id); finish(); }
+    }});
+    setTimeout(finish, 15000);
+  });
+}
+async function ensureDurations(){
+  const ids=[...new Set(list.map(v=>v.id))].filter(id=>!(durCache[id]>0) && !badIds.has(id));
+  for(const id of ids){ await probeLength(id); }
+}
+function allKnown(){ return list.every(v=> badIds.has(v.id) || durCache[v.id]>0); }
+
+// Which video and which second should be on air right now
+function clockPos(){
+  const items=list.filter(v=>!badIds.has(v.id));
+  if(!items.length) return null;
+  const total=items.reduce((s,v)=>s+lenOf(v.id),0);
+  let rem=((Date.now()-LOOP_START)/1000)%total; if(rem<0) rem+=total;
+  for(const v of items){ const d=lenOf(v.id); if(rem<d) return {id:v.id, seek:rem, title:v.title}; rem-=d; }
+  return {id:items[0].id, seek:0, title:items[0].title};
+}
+
+function setTitle(t){
+  document.getElementById('title').innerText=t;
+  document.getElementById('ticker').innerText=t.toUpperCase()+' | ORIVOCLASS TS TRUE LIVE | TILL 3624692';
+}
+function loadNow(id, seek, title){
+  if(!player||!playerReady) return;
+  curId=id; lastT=-1; lastMove=Date.now(); bad=0;
+  setTitle(title||'ORIVOCLASS TS');
+  try{ player.loadVideoById({videoId:id, startSeconds:Math.max(0, seek||0)}); }catch(e){}
+}
+
+function playNow(v){
+  isPlayNowMode=true; playNowVideo=v; curId='';
+  document.getElementById('playNowBadge').style.display='block';
+  document.getElementById('playNowBadge').innerText='▶️ PLAY NOW: '+v.title.substring(0,25);
+  document.getElementById('count').innerText='PLAY NOW';
+  setTitle(v.title);
+  try{ player.loadVideoById({videoId:v.id, startSeconds:0}); setTimeout(()=>{ try{ player.unMute(); player.setVolume(100); player.playVideo(); }catch(e){} },1000); }catch(e){}
+}
+function endPlayNow(){
+  isPlayNowMode=false; playNowVideo=null; curId='';
+  document.getElementById('playNowBadge').style.display='none';
+  document.getElementById('count').innerText='LIVE';
+  tick();
+}
+
+// Runs every second. Plays what the clock says, and recovers quietly if the picture freezes.
+function tick(){
+  if(!player||!playerReady||list.length===0) return;
+  if(isLiveMode){
+    document.getElementById('pbar').style.width='100%';
+    document.getElementById('ptext').innerText='LIVE';
+    return;
+  }
+  if(isPlayNowMode){
+    try{ let t=player.getCurrentTime(), d=player.getDuration(); if(d>0){ let pct=Math.floor((t/d)*100); document.getElementById('pbar').style.width=pct+'%'; document.getElementById('ptext').innerText='PLAY NOW '+pct+'%'; } }catch(e){}
+    return;
+  }
+  if(!allKnown()){
+    if(!probing){ probing=true; ensureDurations().then(()=>{ probing=false; }); }
+    return;
+  }
+  const pos=clockPos();
+  if(!pos) return;
+  let st=-1, t=0, d=0;
+  try{ st=player.getPlayerState(); t=player.getCurrentTime(); d=player.getDuration(); }catch(e){}
+  if(d>0 && curId===pos.id && !(durCache[curId]>0)){ durCache[curId]=Math.round(d); saveDur(); }
+  if(pos.id!==curId){ loadNow(pos.id, pos.seek, pos.title); return; }
+
+  const now=Date.now();
+  if(Math.abs(t-lastT)>0.2){ lastT=t; lastMove=now; }
+  const stalled=(st===3 && now-lastMove>15000) || (st===1 && now-lastMove>12000) || ((st===-1||st===5||st===2) && now-lastMove>8000);
+  if(stalled){ loadNow(pos.id, pos.seek, pos.title); return; }
+
+  // Far from the clock while playing: correct it, but rarely, so the picture does not stutter
+  if(st===1){
+    if(Math.abs(t-pos.seek)>6){ bad++; if(bad>=3 && now-lastFix>20000){ lastFix=now; bad=0; try{ player.seekTo(pos.seek,true); }catch(e){} } }
+    else bad=0;
+  }
+  if(st===2||st===5||st===-1){ try{ player.playVideo(); }catch(e){} }
+
+  if(d>0){
+    let pct=Math.floor((t/d)*100);
+    if(pct>=0&&pct<=100){ document.getElementById('pbar').style.width=pct+'%'; document.getElementById('ptext').innerText=pct+'%'; }
+  }
+}
+
 async function checkLive(){
- try{
-  let r=await fetch('live.json?v='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw 'no live';
-  let d=await r.json();
-  if(d.live){
-    startPublicLive(d);
-  }else{
+  try{
+    let r=await fetch('live.json?v='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw 'no live';
+    let d=await r.json();
+    if(d.live) startPublicLive(d); else { if(isLiveMode) stopPublicLive(); }
+  }catch{
     if(isLiveMode) stopPublicLive();
   }
- }catch{
-  if(isLiveMode) stopPublicLive();
- }
 }
 function startPublicLive(data){
  isLiveMode=true;
+ try{ player.pauseVideo(); }catch(e){}
  document.getElementById('player').style.display='none';
  document.getElementById('liveWrap').style.display='block';
  document.getElementById('liveBadge').style.display='block';
@@ -96,9 +207,7 @@ function startPublicLive(data){
      let last=data.permanent[data.permanent.length-1];
      if(last.type && last.type.startsWith('video')){
        let v=document.getElementById('aiCity');
-       v.style.display='block';
-       v.src=last.data;
-       v.play().catch(()=>{});
+       v.style.display='block'; v.src=last.data; v.play().catch(()=>{});
      }else if(last.data){
        document.getElementById('liveBg').style.backgroundImage='url('+last.data+')';
      }
@@ -106,10 +215,7 @@ function startPublicLive(data){
    return;
  }
  let viewUrl = data.vdo_view || data.view || (data.room? 'https://vdo.ninja/?view='+data.room+'&cleanoutput&transparent&noheader' : '');
- if(!viewUrl){
-   stopPublicLive();
-   return;
- }
+ if(!viewUrl){ stopPublicLive(); return; }
  document.getElementById('badge').innerText='● TRUE LIVE 3HRS';
  document.getElementById('badge').style.background='#00b300';
  document.getElementById('badge').style.color='#fff';
@@ -133,20 +239,54 @@ function stopPublicLive(){
  document.getElementById('badge').innerText='● LIVE';
  document.getElementById('badge').style.background='red';
  document.getElementById('badge').style.color='#fff';
- if(player&&list.length>0){
-   let total=list.reduce((s,x)=>s+x.dur,0);
-   let live=findV(getLivePos(total));
-   try{playEntry(live.index,live.seek)}catch{}
- }
+ curId='';
+ tick();
 }
-async function checkNewVideos(){if(isLiveMode)return;try{let newList=await getVideos();if(newList.length===0)return;if(!lastVideoId){lastVideoId=newList[0].raw;list=newList;return}let newFirst=newList[0].raw;if(newFirst!==lastVideoId){list=newList;lastVideoId=newFirst;playNowVideo=newList[0];isPlayNowMode=true;document.getElementById('playNowBadge').style.display='block';document.getElementById('playNowBadge').innerText='▶️ PLAY NOW: '+playNowVideo.title.substring(0,25);document.getElementById('count').innerText='PLAY NOW';updateUIFromVideo(playNowVideo);if(player)playPlayNow(playNowVideo)}else{if(isPlayNowMode)return;list=newList}}catch(e){}}
-function unmuteNow(){try{if(player){player.unMute();player.setVolume(100);player.playVideo();}var b=document.getElementById('unmuteBtn');if(b) b.style.display='none';}catch{}}
-function onYouTubeIframeAPIReady(){getVideos().then(v=>{list=v;if(list.length>0)lastVideoId=list[0].raw;let total=list.reduce((s,x)=>s+x.dur,0);let live=findV(getLivePos(total));_lastIdx=live.index;updateUI(live.index);document.getElementById('count').innerText='LIVE';player=new YT.Player('player',{playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,fs:0,disablekb:1,vq:'small'},events:{onReady:e=>{playEntry(live.index,live.seek);},onError:e=>{document.getElementById('ptext').innerText='SKIPPING...';setTimeout(()=>{goNext()},800)},onStateChange:e=>{if(e.data===0){if(isPlayNowMode){isPlayNowMode=false;playNowVideo=null;document.getElementById('playNowBadge').style.display='none';let total=list.reduce((s,x)=>s+x.dur,0);let live=findV(getLivePos(total));_lastIdx=live.index;updateUI(live.index);document.getElementById('count').innerText='LIVE';playEntry(live.index,live.seek);return}if(!isLiveMode)goNext()}}}});setInterval(()=>{if(isLiveMode){document.getElementById('pbar').style.width='100%';document.getElementById('ptext').innerText='LIVE';return}if(isPlayNowMode){try{let curT=player.getCurrentTime();let durT=player.getDuration();if(durT>0){let pct=Math.floor((curT/durT)*100);document.getElementById('pbar').style.width=pct+'%';document.getElementById('ptext').innerText='PLAY NOW '+pct+'%'}}catch{}return}try{let curT=player.getCurrentTime();let durT=player.getDuration();if(durT>0){let idx=_lastIdx>=0?_lastIdx:0;if(list[idx])list[idx].dur=Math.floor(durT);let pct=Math.floor((curT/durT)*100);if(pct>=0&&pct<=100){document.getElementById('pbar').style.width=pct+'%';document.getElementById('ptext').innerText=pct+'%'}} }catch{}},1000);setInterval(checkLive,4000);setInterval(checkNewVideos,3000);checkLive()});}
-function goNext(){if(isLiveMode||isPlayNowMode)return;try{_lastIdx++;if(_lastIdx>=list.length)_lastIdx=0;playEntry(_lastIdx,0);updateUI(_lastIdx);document.getElementById('count').innerText='LIVE';}catch(e){setTimeout(goNext,1000)}}
-function updateClock(){let now=new Date();document.getElementById('clock').innerText=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0')}setInterval(updateClock,1000);updateClock();
-document.addEventListener('click',()=>{unmuteNow()});
-document.addEventListener('touchstart',()=>{unmuteNow()},{once:true});
-async function loadAds(){let ads=[];try{let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();if(Array.isArray(d)&&d.length>0)ads=d}catch{}if(!ads.length)ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];let i=0;function show(){let a=ads[i%ads.length];document.getElementById('adT').innerText=a.title;document.getElementById('adM').innerText=a.msg;document.getElementById('adC').innerText=a.contact;i++}show();setInterval(show,5000)}loadAds();
+
+async function checkNewVideos(){
+  if(isLiveMode) return;
+  let nl=null; try{ nl=await getVideos(); }catch(e){ return; }
+  if(!nl||!nl.length) return;
+  const first=nl[0].raw;
+  if(!lastRaw){ lastRaw=first; list=nl; return; }
+  if(first!==lastRaw){ lastRaw=first; list=nl; playNow(nl[0]); return; }
+  list=nl;
+}
+
+function unmuteNow(){
+  try{ if(player){ player.unMute(); player.setVolume(100); player.playVideo(); } var b=document.getElementById('unmuteBtn'); if(b) b.style.display='none'; }catch{}
+}
+
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('player',{playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,fs:0,disablekb:1,iv_load_policy:3},events:{
+    onReady:()=>{ playerReady=true; tick(); },
+    onStateChange:e=>{ if(e.data===0 && isPlayNowMode) endPlayNow(); },
+    onError:()=>{
+      if(curId){ badIds.add(curId); curId=''; }
+      if(isPlayNowMode) endPlayNow(); else tick();
+    }
+  }});
+  getVideos().then(v=>{ list=v; lastRaw=v[0]?v[0].raw:''; });
+  setInterval(tick, 1000);
+  setInterval(checkLive, 4000);
+  setInterval(checkNewVideos, 3000);
+  checkLive();
+}
+
+function updateClock(){ let now=new Date(); document.getElementById('clock').innerText=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0'); }
+setInterval(updateClock,1000); updateClock();
+document.addEventListener('click',()=>{ unmuteNow(); });
+document.addEventListener('touchstart',()=>{ unmuteNow(); },{once:true});
+
+async function loadAds(){
+  let ads=[];
+  try{ let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'}); let d=await r.json(); if(Array.isArray(d)&&d.length>0) ads=d; }catch{}
+  if(!ads.length) ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];
+  let i=0;
+  function show(){ let a=ads[i%ads.length]; document.getElementById('adT').innerText=a.title; document.getElementById('adM').innerText=a.msg; document.getElementById('adC').innerText=a.contact; i++; }
+  show(); setInterval(show,5000);
+}
+loadAds();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body></html>
