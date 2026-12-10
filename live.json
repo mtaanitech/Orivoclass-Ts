@@ -1,12 +1,12 @@
 {
-  "live": true,
-  "type": "ai-studio",
-  "aiText": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
-  "aiTextFull": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
-  "ticker": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
-  "voice": "en-male",
-  "permanent": [],
-  "aiOn": true,
-  "time": 1796919726834,
-  "newsCount": 10
+  "live": false,
+  "room": "OrivoclassTS-Live-Show",
+  "vdo_push": "https://vdo.ninja/?push=OrivoclassTS-Live-Show&webcam&autostart",
+  "vdo_view": "https://vdo.ninja/?view=OrivoclassTS-Live-Show&cleanoutput&transparent&noheader",
+  "type": "vdo-ninja",
+  "bg": "",
+  "hostFeatured": true,
+  "guests": [],
+  "time": 1796921703018,
+  "endTime": 0
 }
