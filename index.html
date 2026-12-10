@@ -139,10 +139,8 @@ function tick(){
     try{ let t=player.getCurrentTime(), d=player.getDuration(); if(d>0){ let pct=Math.floor((t/d)*100); document.getElementById('pbar').style.width=pct+'%'; document.getElementById('ptext').innerText='PLAY NOW '+pct+'%'; } }catch(e){}
     return;
   }
-  if(!allKnown()){
-    if(!probing){ probing=true; ensureDurations().then(()=>{ probing=false; }); }
-    return;
-  }
+  // Learn missing lengths in the background; never wait for them, so the video always plays
+  if(!probing && !allKnown()){ probing=true; ensureDurations().then(()=>{ probing=false; }); }
   const pos=clockPos();
   if(!pos) return;
   let st=-1, t=0, d=0;
