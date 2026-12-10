@@ -1,10 +1,16 @@
 {
-  "name": "Orivoclass TV - True Live 24/7",
-  "short_name": "Orivoclass TV",
-  "description": "Orivoclass TV - Live 24/7 news, sports, music and entertainment",
-  "start_url": "/",
+  "id": "/",
+  "name": "Orivoclass TV",
+  "short_name": "Orivoclass",
+  "description": "Watch Orivoclass TV live from your browser.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#ffcc00",
-  "icons": [{"src": "./logo.png","sizes": "512x512","type": "image/png","purpose": "any maskable"}]
+  "icons": [
+    {"src": "./logo.png","sizes": "192x192","type": "image/png","purpose": "any maskable"},
+    {"src": "./logo.png","sizes": "512x512","type": "image/png","purpose": "any maskable"}
+  ]
 }

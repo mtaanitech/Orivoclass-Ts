@@ -10,13 +10,9 @@
   <textarea id="aiText" style="width:100%;height:120px" placeholder="Enter the news for the AI presenter to read">Welcome to Orivoclass TV.</textarea>
   <br><br>
   <button onclick="testAI()" style="padding:15px 30px;background:red;color:white;border:none;border-radius:10px;width:100%">Test Voice and Presenter</button>
-
   <script src="ai-presenter.js"></script>
   <script>
-    function testAI(){
-      const text=document.getElementById('aiText').value;
-      speakOrivoclass(text);
-    }
+    function testAI(){const text=document.getElementById('aiText').value;speakOrivoclass(text)}
   </script>
 </body>
 </html>
