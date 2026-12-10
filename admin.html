@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MTAANI TV ADMIN - FINAL KILLER BOX + AI STUDIO - NDANI YA EHAI FIXED</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORIVOCLASS TS ADMIN - FINAL KILLER BOX + AI STUDIO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#050a1f;color:#fff;font-family:sans-serif;padding:12px}
 h1{color:#ffcc00;text-align:center;padding:12px;font-size:18px;border-bottom:3px solid #ff6600}
@@ -30,7 +30,7 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 .ai-live{position:absolute;top:10px;right:12px;background:#ff0000;color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;z-index:5;animation:blink 1s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
 .ai-desk{position:absolute;bottom:0;left:0;width:100%;height:38px;background:linear-gradient(180deg,#002a6b,#001a44);z-index:4;border-top:3px solid #ffcc00;display:flex;align-items:center;justify-content:center}
-.ai-desk::before{content:'MTAANI TV - LIVE NEWS';color:#fff;font-weight:900;letter-spacing:3px;font-size:13px}
+.ai-desk::before{content:'ORIVOCLASS TS - LIVE NEWS';color:#fff;font-weight:900;letter-spacing:3px;font-size:13px}
 .ai-ticker{position:absolute;bottom:38px;left:0;width:100%;height:28px;background:#cc0000;color:#fff;display:flex;align-items:center;z-index:6;overflow:hidden;white-space:nowrap}
 .ai-ticker span{animation:tickerMove 20s linear infinite;padding-left:100%}
 @keyframes tickerMove{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
@@ -39,25 +39,25 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 .upload-btn.active{background:#00ff00!important;color:#000!important;border-color:#00ff00!important}
 .ai-item{background:#111;padding:10px;border-radius:10px;margin:6px 0;border:1px solid #333;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 </style></head><body>
-<h1>📺 MTAANI TV - FINAL KILLER BOX + AI STUDIO - NDANI YA EHAI FIXED</h1>
+<h1>📺 ORIVOCLASS TS - FINAL KILLER BOX + AI STUDIO</h1>
 <div class="card" style="border:3px solid #ffcc00;background:#000">
-<button onclick="window.open('https://musauvincent76-source.github.io/Mtaani-tv/','_blank')" style="background:#ffcc00;color:#000">📺 ANGALIA TV PUBLIC</button>
+<button onclick="window.open('https://mtaanitech.github.io/Orivoclass-Ts/','_blank')" style="background:#ffcc00;color:#000">📺 OPEN PUBLIC TV</button>
 </div>
 <div class="card" style="border:3px solid #00e676;background:linear-gradient(180deg,#0f1e45,#0a1430)">
-<h3 style="color:#00e676">👥 MSAIDIZI CONTROL - AUTO</h3>
-<p id="ctrlStatus" style="font-size:13px;color:#aaa;margin:8px 0">Inapakia...</p>
-<input id="ctrlKey" placeholder="Key ya msaidizi" style="background:#000;color:#ffcc00;border:1px solid #00e676">
+<h3 style="color:#00e676">👥 ASSISTANT CONTROL - AUTO</h3>
+<p id="ctrlStatus" style="font-size:13px;color:#aaa;margin:8px 0">Loading...</p>
+<input id="ctrlKey" placeholder="Assistant key" style="background:#000;color:#ffcc00;border:1px solid #00e676">
 <div style="display:flex;gap:6px">
-<button onclick="toggleMsaidizi(true)" style="background:#00e676;color:#000;flex:1">🟢 WASHIA MSAIDIZI</button>
-<button onclick="toggleMsaidizi(false)" style="background:#cc0000;color:#fff;flex:1">🔴 ZIMA MSAIDIZI</button>
+<button onclick="toggleMsaidizi(true)" style="background:#00e676;color:#000;flex:1">🟢 TURN ON ASSISTANT</button>
+<button onclick="toggleMsaidizi(false)" style="background:#cc0000;color:#fff;flex:1">🔴 TURN OFF ASSISTANT</button>
 </div>
 <button onclick="refreshKey()" style="background:#ffcc00;color:#000;margin-top:8px">🔄 REFRESH KEY</button>
 <div style="background:#000;padding:10px;border-radius:8px;margin-top:10px;border:2px dashed #ffcc00">
-<small style="color:#aaa">LINK YA MSAIDIZI - Bonyeza ku-COPY:</small>
+<small style="color:#aaa">ASSISTANT LINK - tap to copy:</small>
 <p id="linkOut" onclick="copyLink()" style="word-break:break-all;font-size:12px;color:#ffcc00;margin-top:5px;font-weight:900;border:1px solid #333;padding:8px;border-radius:6px;cursor:pointer"></p>
 <div style="display:flex;gap:8px">
 <button onclick="refreshKeyAndPush()" style="background:#ffcc00;color:#000;padding:14px;flex:1">🔄 REFRESH LINK</button>
-<button onclick="toggleMsaidizi(false)" style="background:#cc0000;color:#fff;padding:14px;flex:1">⏹️ ZIMA</button>
+<button onclick="toggleMsaidizi(false)" style="background:#cc0000;color:#fff;padding:14px;flex:1">⏹️ OFF</button>
 </div>
 <small id="autoMsg" style="color:#00e676;font-size:10px"></small>
 </div>
@@ -65,11 +65,11 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 </div>
 <div class="card" style="border:3px solid #00ff00">
 <h3>🔑 GitHub AUTO</h3>
-<input id="token" type="password" placeholder="Weka Token ghp_..." oninput="localStorage.setItem('gh_token',this.value.trim())">
-<div style="display:flex;gap:5px"><input id="owner" value="musauvincent76-source"><input id="repo" value="Mtaani-tv"></div>
-<button class="blue" onclick="saveToken()">💾 HIFADHI TOKEN</button>
+<input id="token" type="password" placeholder="Enter token ghp_..." oninput="localStorage.setItem('gh_token',this.value.trim())">
+<div style="display:flex;gap:5px"><input id="owner" value="mtaanitech"><input id="repo" value="Orivoclass-Ts"></div>
+<button class="blue" onclick="saveToken()">💾 SAVE TOKEN</button>
 <div id="tokenStatus" class="small"></div>
-<button onclick="clearAllBundles()" style="background:#000;border:2px solid red;color:#ff4444;margin-top:10px">🗑️ FUTA BUNDLES ZOTE</button>
+<button onclick="clearAllBundles()" style="background:#000;border:2px solid red;color:#ff4444;margin-top:10px">🗑️ DELETE ALL BUNDLES</button>
 </div>
 <div class="tabs">
 <button id="btn-v" class="active" onclick="showTab('v','btn-v')">🎬 VIDEOS 6 CATS</button>
@@ -83,28 +83,28 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 <div class="cat-tabs">
 <button id="vc-news" class="active" onclick="openVCat('news','vc-news')">NEWS <span id="count-news" class="count">0</span></button>
 <button id="vc-bizz" onclick="openVCat('bizz','vc-bizz')">BIZZ <span id="count-bizz" class="count">0</span></button>
-<button id="vc-mchezo" onclick="openVCat('mchezo','vc-mchezo')">MCHEZO <span id="count-mchezo" class="count">0</span></button>
+<button id="vc-mchezo" onclick="openVCat('mchezo','vc-mchezo')">SPORTS <span id="count-mchezo" class="count">0</span></button>
 <button id="vc-music" onclick="openVCat('music','vc-music')">MUSIC <span id="count-music" class="count">0</span></button>
 <button id="vc-drama" onclick="openVCat('drama','vc-drama')">DRAMA <span id="count-drama" class="count">0</span></button>
 <button id="vc-gen" onclick="openVCat('gen','vc-gen')">MAIN <span id="count-gen" class="count">0</span></button>
 </div>
 <div id="vcat-news" class="cat-box active">
 <div style="display:flex;justify-content:space-between;align-items:center"><h4>NEWS</h4><button id="sw-news" class="sw" onclick="toggleCat('news')">OFF 🔴</button></div>
-<input id="link-news" placeholder="🔗 Link YouTube" oninput="fetchTitleCat('news')"><input id="title-news" placeholder="📝 Jina"><div id="status-news" class="small"></div>
-<div style="display:flex;gap:5px"><button onclick="addVideoCat('news', false)" style="flex:1">➕ ONGEZA NEWS</button><button onclick="addVideoCat('news', true)" style="flex:1;background:#00ff00;color:#000">▶️ PLAY NOW</button><button onclick="startLiveCat('news')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-news"></div>
+<input id="link-news" placeholder="🔗 YouTube link" oninput="fetchTitleCat('news')"><input id="title-news" placeholder="📝 Title"><div id="status-news" class="small"></div>
+<div style="display:flex;gap:5px"><button onclick="addVideoCat('news', false)" style="flex:1">➕ ADD NEWS</button><button onclick="addVideoCat('news', true)" style="flex:1;background:#00ff00;color:#000">▶️ PLAY NOW</button><button onclick="startLiveCat('news')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-news"></div>
 </div>
-<div id="vcat-bizz" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>BIZZ</h4><button id="sw-bizz" class="sw" onclick="toggleCat('bizz')">OFF 🔴</button></div><input id="link-bizz" placeholder="🔗 Link BIZZ" oninput="fetchTitleCat('bizz')"><input id="title-bizz" placeholder="📝 Jina"><div style="display:flex;gap:5px"><button onclick="addVideoCat('bizz', false)" style="flex:1">➕ ONGEZA</button><button onclick="addVideoCat('bizz', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('bizz')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-bizz"></div></div>
-<div id="vcat-mchezo" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>MCHEZO</h4><button id="sw-mchezo" class="sw" onclick="toggleCat('mchezo')">OFF 🔴</button></div><input id="link-mchezo" placeholder="🔗 Link MCHEZO" oninput="fetchTitleCat('mchezo')"><input id="title-mchezo" placeholder="📝 Jina"><div style="display:flex;gap:5px"><button style="background:red;flex:1" onclick="addVideoCat('mchezo', false)">⚽ ONGEZA</button><button onclick="addVideoCat('mchezo', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('mchezo')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-mchezo"></div></div>
-<div id="vcat-music" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>MUSIC</h4><button id="sw-music" class="sw" onclick="toggleCat('music')">OFF 🔴</button></div><input id="link-music" placeholder="🔗 Link MUSIC" oninput="fetchTitleCat('music')"><input id="title-music" placeholder="📝 Jina"><div style="display:flex;gap:5px"><button onclick="addVideoCat('music', false)" style="flex:1">➕ ONGEZA</button><button onclick="addVideoCat('music', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('music')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-music"></div></div>
-<div id="vcat-drama" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>DRAMA</h4><button id="sw-drama" class="sw" onclick="toggleCat('drama')">OFF 🔴</button></div><input id="link-drama" placeholder="🔗 Link DRAMA" oninput="fetchTitleCat('drama')"><input id="title-drama" placeholder="📝 Jina"><div style="display:flex;gap:5px"><button onclick="addVideoCat('drama', false)" style="flex:1">➕ ONGEZA</button><button onclick="addVideoCat('drama', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('drama')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-drama"></div></div>
-<div id="vcat-gen" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>MAIN</h4><button id="sw-gen" class="sw" onclick="toggleCat('gen')">OFF 🔴</button></div><input id="link" placeholder="🔗 Link MAIN" oninput="fetchTitle()"><input id="title" placeholder="📝 Jina"><div style="display:flex;gap:5px"><button onclick="addVideo(false)" style="flex:1">➕ ONGEZA MAIN</button><button onclick="addVideo(true)" style="flex:1;background:#00ff00;color:#000">▶️ PLAY NOW</button><button onclick="startLiveCat('gen')" style="flex:1;background:#cc00cc">🔴 LIVE MAIN</button></div><div id="vlist"></div></div>
+<div id="vcat-bizz" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>BIZZ</h4><button id="sw-bizz" class="sw" onclick="toggleCat('bizz')">OFF 🔴</button></div><input id="link-bizz" placeholder="🔗 BIZZ link" oninput="fetchTitleCat('bizz')"><input id="title-bizz" placeholder="📝 Title"><div style="display:flex;gap:5px"><button onclick="addVideoCat('bizz', false)" style="flex:1">➕ ADD</button><button onclick="addVideoCat('bizz', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('bizz')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-bizz"></div></div>
+<div id="vcat-mchezo" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>SPORTS</h4><button id="sw-mchezo" class="sw" onclick="toggleCat('mchezo')">OFF 🔴</button></div><input id="link-mchezo" placeholder="🔗 SPORTS link" oninput="fetchTitleCat('mchezo')"><input id="title-mchezo" placeholder="📝 Title"><div style="display:flex;gap:5px"><button style="background:red;flex:1" onclick="addVideoCat('mchezo', false)">⚽ ADD</button><button onclick="addVideoCat('mchezo', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('mchezo')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-mchezo"></div></div>
+<div id="vcat-music" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>MUSIC</h4><button id="sw-music" class="sw" onclick="toggleCat('music')">OFF 🔴</button></div><input id="link-music" placeholder="🔗 MUSIC link" oninput="fetchTitleCat('music')"><input id="title-music" placeholder="📝 Title"><div style="display:flex;gap:5px"><button onclick="addVideoCat('music', false)" style="flex:1">➕ ADD</button><button onclick="addVideoCat('music', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('music')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-music"></div></div>
+<div id="vcat-drama" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>DRAMA</h4><button id="sw-drama" class="sw" onclick="toggleCat('drama')">OFF 🔴</button></div><input id="link-drama" placeholder="🔗 DRAMA link" oninput="fetchTitleCat('drama')"><input id="title-drama" placeholder="📝 Title"><div style="display:flex;gap:5px"><button onclick="addVideoCat('drama', false)" style="flex:1">➕ ADD</button><button onclick="addVideoCat('drama', true)" style="flex:1;background:#00ff00;color:#000">▶️ NOW</button><button onclick="startLiveCat('drama')" style="flex:1;background:#cc00cc">🔴 LIVE</button></div><div id="vlist-drama"></div></div>
+<div id="vcat-gen" class="cat-box"><div style="display:flex;justify-content:space-between;align-items:center"><h4>MAIN</h4><button id="sw-gen" class="sw" onclick="toggleCat('gen')">OFF 🔴</button></div><input id="link" placeholder="🔗 MAIN link" oninput="fetchTitle()"><input id="title" placeholder="📝 Title"><div style="display:flex;gap:5px"><button onclick="addVideo(false)" style="flex:1">➕ ADD MAIN</button><button onclick="addVideo(true)" style="flex:1;background:#00ff00;color:#000">▶️ PLAY NOW</button><button onclick="startLiveCat('gen')" style="flex:1;background:#cc00cc">🔴 LIVE MAIN</button></div><div id="vlist"></div></div>
 </div>
 <div id="live" class="tab card" style="border:3px solid #ff00ff">
 <h3>🔴 LIVE STUDIO</h3>
 <div class="card" style="background:#000;border:2px solid #ff00ff;margin:5px 0">
 <h4>🖼️ BACKGROUNDS</h4>
 <div class="bg-grid">
-<div class="bg-item active" onclick="setBg('')" style="background:#000"><span>❌ HAKUNA</span></div>
+<div class="bg-item active" onclick="setBg('')" style="background:#000"><span>❌ NONE</span></div>
 <div class="bg-item" onclick="setBg('https://images.unsplash.com/photo-1494314671902-399b18174975?w=600')" style="background-image:url('https://images.unsplash.com/photo-1494314671902-399b18174975?w=200')"><span>NAIROBI CBD</span></div>
 <div class="bg-item" onclick="setBg('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600')" style="background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=200')"><span>MOMBASA BEACH</span></div>
 </div>
@@ -112,7 +112,7 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 <div class="card" style="background:#000;border:2px solid #00e676;margin:5px 0">
 <h4>⭐ HOST CONTROL</h4>
 <div style="display:flex;gap:6px">
-<button id="btnFeature" onclick="toggleHostFeature()" style="background:#ffcc00;color:#000;flex:1">⭐ FEATURE USO WANGU - ON</button>
+<button id="btnFeature" onclick="toggleHostFeature()" style="background:#ffcc00;color:#000;flex:1">⭐ FEATURE MY VIDEO - ON</button>
 <button onclick="switchCamera()" style="flex:1;background:#ff6600">📷 FRONT/BACK</button>
 </div>
 </div>
@@ -124,45 +124,45 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 <button class="blue" onclick="copyShareLink()" style="flex:1">📋 COPY LINK</button>
 </div>
 <div style="display:flex;gap:6px;margin-top:8px">
-<button onclick="pushLiveStatus(true)" style="flex:1;background:#00e676;color:#000">🟢 WASHIA KWA TV</button>
-<button onclick="pushLiveStatus(false)" style="flex:1;background:#cc0000;color:#fff">⏹️ ZIMA KWA TV</button>
+<button onclick="pushLiveStatus(true)" style="flex:1;background:#00e676;color:#000">🟢 TURN ON FOR TV</button>
+<button onclick="pushLiveStatus(false)" style="flex:1;background:#cc0000;color:#fff">⏹️ TURN OFF FOR TV</button>
 </div>
 <div id="liveTimerDisplay" style="background:#ff0000;color:#fff;padding:8px;border-radius:8px;margin-top:8px;text-align:center;font-weight:900;font-size:14px;display:none">⏱️ LIVE: 3h 00m 00s left</div>
 <small id="liveMsg" style="color:#00e676;font-size:11px"></small>
 </div>
-<div style="display:flex;gap:5px"><button class="green" onclick="startLive()" style="background:#ff0000;flex:1">🔴 ANZA CAMERA</button><button class="blue" onclick="toggleFullLive()" style="flex:1">🔳 FULL</button></div>
+<div style="display:flex;gap:5px"><button class="green" onclick="startLive()" style="background:#ff0000;flex:1">🔴 START CAMERA</button><button class="blue" onclick="toggleFullLive()" style="flex:1">🔳 FULL</button></div>
 <div id="studioWrap"><div id="bgLayer"></div><div id="jitsiContainer"></div></div>
 <div class="card" style="background:#000;border:2px solid #ff00ff;margin:10px 0">
 <h4>👥 GUESTS</h4>
 <div style="display:flex;gap:5px;margin-bottom:8px">
-<input id="guestName" placeholder="Jina la guest" style="flex:1">
-<button onclick="addGuest()" style="width:auto;background:#00e676;color:#000;padding:8px 15px">➕ ONGEZA GUEST</button>
+<input id="guestName" placeholder="Guest name" style="flex:1">
+<button onclick="addGuest()" style="width:auto;background:#00e676;color:#000;padding:8px 15px">➕ ADD GUEST</button>
 </div>
-<div id="guestsList"><small style="color:#aaa">Hakuna guest bado</small></div>
+<div id="guestsList"><small style="color:#aaa">No guests yet</small></div>
 </div>
 </div>
 
 <div id="ai" class="tab card" style="border:3px solid #ffcc00;background:linear-gradient(180deg,#111c44,#050a1f)">
-<h3>🤖 AI STUDIO - NDANI YA EHAI - FIXED PERMANENT</h3>
+<h3>🤖 AI STUDIO - FIXED PERMANENT</h3>
 <div class="card" style="background:#000;border:3px solid #ff00ff;margin:5px 0">
-<h4 style="color:#ff00ff">🖥️ TV SCREEN - NDANI YA EHAI</h4>
+<h4 style="color:#ff00ff">🖥️ TV SCREEN</h4>
 <div id="aiStudio">
 <video id="aiCityVideo" loop muted autoplay playsinline></video>
-<div class="ai-logo">MTAANI TV</div>
+<div class="ai-logo">ORIVOCLASS TS</div>
 <div class="ai-live">🔴 LIVE</div>
-<div class="ai-ticker"><span id="tickerText">MTAANI TV NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • MTAANI TV LIVE 24/7 • </span></div>
+<div class="ai-ticker"><span id="tickerText">ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 • </span></div>
 <div class="ai-desk"></div>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
-<button id="aiPowerBtn" onclick="toggleAIPower()" style="background:lime;color:#000;padding:12px">🟢 EHAI ON - Bonyeza KUZIMA</button>
+<button id="aiPowerBtn" onclick="toggleAIPower()" style="background:lime;color:#000;padding:12px">🟢 AI ON - tap to turn OFF</button>
 <button id="muteBtn" onclick="toggleMute()" style="background:#ff6600;padding:12px">⏸️ PAUSE / MUTE</button>
-<button onclick="stopAI()" style="background:#cc0000;padding:12px">⏹️ STOP KABISA</button>
-<button onclick="pushAIToTV()" style="background:#ffcc00;color:#000;padding:12px">📺 TUMA DIRECT KWA TV</button>
+<button onclick="stopAI()" style="background:#cc0000;padding:12px">⏹️ STOP</button>
+<button onclick="pushAIToTV()" style="background:#ffcc00;color:#000;padding:12px">📺 SEND DIRECT TO TV</button>
 </div>
-<small id="aiStatus" style="color:#00e676;display:block;margin-top:6px">EHAI Iko ON - Mtangazaji tayari</small>
+<small id="aiStatus" style="color:#00e676;display:block;margin-top:6px">AI is ON - presenter ready</small>
 </div>
 <div class="card" style="background:#000;border:3px solid #ffcc00;margin:5px 0">
-<h4 style="color:#ffcc00">🎙️ VOICE BUTTONS - REAL VOICES - NDANI YA EHAI</h4>
+<h4 style="color:#ffcc00">🎙️ VOICE BUTTONS</h4>
 <div class="upload-grid">
 <button id="vb-en-male" class="upload-btn active" onclick="setVoiceMode('en-male')">🇬🇧 ENGLISH MALE</button>
 <button id="vb-en-female" class="upload-btn" onclick="setVoiceMode('en-female')">🇬🇧 ENGLISH FEMALE</button>
@@ -173,45 +173,45 @@ button.green{background:#00b300}button.blue{background:#0066ff}button.red{backgr
 </div>
 <small id="voiceStatus" style="color:#00e676;display:block;margin-top:6px">🎤 Current: ENGLISH MALE</small>
 <hr style="margin:12px 0;border:1px solid #333">
-<h4 style="color:#ffcc00">📌 UPLOAD - NDANI YA EHAI - INAENDA CHINI KWA LIST</h4>
+<h4 style="color:#ffcc00">📌 UPLOAD - PERMANENT LIST</h4>
 <input type="file" id="permUpload" accept="image/*,video/*" hidden multiple onchange="handlePermanentUpload(this)">
-<button style="width:100%;background:#ffcc00!important;color:#000!important;padding:16px;font-weight:900;border-radius:10px;border:3px dashed #000;font-size:14px" onclick="document.getElementById('permUpload').click()">📤 UPLOAD VIDEO / IMAGE KUTOKA GALLERY - NDANI YA EHAI</button>
-<small id="permStatus" style="color:#aaa;display:block;margin-top:6px">Upload inaingia kwa list chini hapa hapa NDANI YA EHAI - na PLAY / CHAGUA / TOA / TUMA</small>
+<button style="width:100%;background:#ffcc00!important;color:#000!important;padding:16px;font-weight:900;border-radius:10px;border:3px dashed #000;font-size:14px" onclick="document.getElementById('permUpload').click()">📤 UPLOAD VIDEO / IMAGE FROM GALLERY</button>
+<small id="permStatus" style="color:#aaa;display:block;margin-top:6px">Uploads go into the list below with PLAY / CHOOSE / REMOVE / SEND</small>
 <div id="permList" style="margin-top:10px;background:#0a0a0a;padding:8px;border-radius:10px;border:1px solid #333"></div>
 <div style="display:flex;gap:6px;margin-top:8px">
-<button onclick="clearAllPermanent()" style="background:#000;border:2px solid red;color:red;flex:1">🗑️ FUTA ZOTE NDANI YA EHAI - HATA YA PERMANENT</button>
-<button onclick="sendAllToTV()" style="background:#00e676;color:#000;flex:1">📤 TUMA ZOTE DIRECT KWA TV</button>
+<button onclick="clearAllPermanent()" style="background:#000;border:2px solid red;color:red;flex:1">🗑️ DELETE ALL - INCLUDING PERMANENT</button>
+<button onclick="sendAllToTV()" style="background:#00e676;color:#000;flex:1">📤 SEND ALL DIRECT TO TV</button>
 </div>
 </div>
 <div class="card" style="background:#111;border:2px solid #00e676;margin:5px 0">
-<h4>📰 NEWS - NDANI YA EHAI</h4>
-<button onclick="fetchNews()" style="background:#0066ff">🔄 KUSANYA NEWS MPYA KUTOKA GOOGLE</button>
+<h4>📰 NEWS</h4>
+<button onclick="fetchNews()" style="background:#0066ff">🔄 FETCH NEW NEWS FROM GOOGLE</button>
 <div id="newsList" style="max-height:200px;overflow:auto;margin-top:8px"></div>
-<textarea id="customNews" placeholder="Andika habari hapa NDANI YA EHAI..."></textarea>
+<textarea id="customNews" placeholder="Type a news story here..."></textarea>
 <div style="display:flex;gap:6px">
-<button onclick="speakCustom()" style="flex:1;background:#00b300">▶️ SOMA SASA NDANI YA EHAI</button>
-<button onclick="pushAIToTV()" style="flex:1;background:#ffcc00;color:#000">📺 TUMA KWA TV</button>
+<button onclick="speakCustom()" style="flex:1;background:#00b300">▶️ READ NOW</button>
+<button onclick="pushAIToTV()" style="flex:1;background:#ffcc00;color:#000">📺 SEND TO TV</button>
 </div>
 </div>
 </div>
 
-<div id="a" class="tab card"><h3>📢 ADS</h3><input id="adTitle" placeholder="Title"><input id="adMsg" placeholder="Ujumbe"><input id="adContact" placeholder="FB Link"><button class="blue" onclick="addAd()">ONGEZA AD</button><div id="alist"></div></div>
-<div id="o" class="tab card"><h3>👑 OWNER</h3><input id="tvName" value="MTAANI TV"><input id="ownerName" value="MTAANI TV"><input id="ticker" value="MTAANI TV LIVE 24/7"><button class="green" onclick="saveOwner()">💾 HIFADHI</button><div id="ownerStatus" class="small"></div></div>
-<div id="s" class="tab card"><h3>🚀 PUBLIC AUTO</h3><button class="green" onclick="pushAll()">📤 TUMA KWA TV</button><div id="pushStatus" class="small"></div><textarea id="out" style="height:350px;background:#000;color:#0f0;font-size:11px"></textarea><button class="blue" onclick="copyOut()">📋 COPY CODE YOTE</button></div>
+<div id="a" class="tab card"><h3>📢 ADS</h3><input id="adTitle" placeholder="Title"><input id="adMsg" placeholder="Message"><input id="adContact" placeholder="Contact link"><button class="blue" onclick="addAd()">ADD AD</button><div id="alist"></div></div>
+<div id="o" class="tab card"><h3>👑 OWNER</h3><input id="tvName" value="ORIVOCLASS TS"><input id="ownerName" value="ORIVOCLASS TS"><input id="ticker" value="ORIVOCLASS TS LIVE 24/7"><button class="green" onclick="saveOwner()">💾 SAVE</button><div id="ownerStatus" class="small"></div></div>
+<div id="s" class="tab card"><h3>🚀 PUBLIC AUTO</h3><button class="green" onclick="pushAll()">📤 SEND TO TV</button><div id="pushStatus" class="small"></div><textarea id="out" style="height:350px;background:#000;color:#0f0;font-size:11px"></textarea><button class="blue" onclick="copyOut()">📋 COPY ALL CODE</button></div>
 <script>
-let videos=[], videosByCat={news:[],bizz:[],mchezo:[],music:[],drama:[],gen:[]}, catEnabled={news:false,bizz:false,mchezo:false,music:false,drama:false,gen:false}, ads=[], ownerData={tvName:"MTAANI TV",ownerName:"MTAANI TV",ticker:"MTAANI TV LIVE"}, currentFacing="user", currentRoom="MtaaniTV-Live-Show";
-let liveEndTime=0, liveTimerInterval=null, autoStopTimeout=null; let ctrlData={enabled:false,token:"MTAANI-1234"}; let guests=[], hostFeatured=true, currentBg="", tvLiveActive=false;
-let newsCache=[]; let voiceMode="en-male"; let permanentList=JSON.parse(localStorage.getItem('mtaani_perm_v3')||localStorage.getItem('mtaani_perm_v2')||'[]'); let isMuted=false; let aiIsOn=true;
+let videos=[], videosByCat={news:[],bizz:[],mchezo:[],music:[],drama:[],gen:[]}, catEnabled={news:false,bizz:false,mchezo:false,music:false,drama:false,gen:false}, ads=[], ownerData={tvName:"ORIVOCLASS TS",ownerName:"ORIVOCLASS TS",ticker:"ORIVOCLASS TS LIVE"}, currentFacing="user", currentRoom="OrivoclassTS-Live-Show";
+let liveEndTime=0, liveTimerInterval=null, autoStopTimeout=null; let ctrlData={enabled:false,token:"ORIVO-1234"}; let guests=[], hostFeatured=true, currentBg="", tvLiveActive=false;
+let newsCache=[]; let voiceMode="en-male"; let permanentList=JSON.parse(localStorage.getItem('orivo_perm_v3')||localStorage.getItem('orivo_perm_v2')||'[]'); let isMuted=false; let aiIsOn=true;
 let synth = window.speechSynthesis; let allVoices=[];
 let speechQueue=[]; let isSpeakingQueue=false;
 function loadVoices(){ allVoices = synth.getVoices(); }
 loadVoices(); if(synth.onvoiceschanged!== undefined){ synth.onvoiceschanged = loadVoices; }
 function toggleAIPower(){
  aiIsOn=!aiIsOn;
- localStorage.setItem('mtaani_ai_on', aiIsOn?'on':'off');
+ localStorage.setItem('orivo_ai_on', aiIsOn?'on':'off');
  let btn=document.getElementById('aiPowerBtn');
- if(btn){ btn.textContent = aiIsOn? '🟢 EHAI ON - Bonyeza KUZIMA' : '🔴 EHAI OFF - Bonyeza KUWASHA'; btn.style.background = aiIsOn? 'lime' : 'red'; btn.style.color = aiIsOn? '#000' : '#fff'; }
- document.getElementById('aiStatus').innerText = aiIsOn? '🟢 EHAI IMEWASHWA NDANI' : '🔴 EHAI IMEZIMWA NDANI';
+ if(btn){ btn.textContent = aiIsOn? '🟢 AI ON - tap to turn OFF' : '🔴 AI OFF - tap to turn ON'; btn.style.background = aiIsOn? 'lime' : 'red'; btn.style.color = aiIsOn? '#000' : '#fff'; }
+ document.getElementById('aiStatus').innerText = aiIsOn? '🟢 AI IS ON' : '🔴 AI IS OFF';
  if(!aiIsOn) stopAI();
 }
 function setVoiceMode(mode){
@@ -219,10 +219,10 @@ function setVoiceMode(mode){
  document.querySelectorAll('.upload-btn').forEach(b=>b.classList.remove('active'));
  let btn=document.getElementById('vb-'+mode);
  if(btn) btn.classList.add('active');
- document.getElementById('voiceStatus').innerText='🎤 Current: '+mode.toUpperCase()+' - Inajaribu sauti...';
- localStorage.setItem('mtaani_voice', mode);
+ document.getElementById('voiceStatus').innerText='🎤 Current: '+mode.toUpperCase()+' - testing voice...';
+ localStorage.setItem('orivo_voice', mode);
  stopAI();
- setTimeout(()=>{ speakText(mode.includes('en')? "Hello, this is "+mode+" voice from Mtaani TV News live" : "Habari, hii ni sauti ya "+mode+" kutoka Mtaani TV"); }, 400);
+ setTimeout(()=>{ speakText(mode.includes('en')? "Hello, this is "+mode+" voice from Orivoclass TS News live" : "Habari, hii ni sauti ya "+mode+" kutoka Orivoclass TS"); }, 400);
 }
 function getVoiceForMode(){
  if(!allVoices.length) allVoices = synth.getVoices();
@@ -249,14 +249,14 @@ function handlePermanentUpload(input){
    let dataUrl=e.target.result;
    let item={id:Date.now()+Math.random(), name:file.name, data:dataUrl, type:file.type, voice:voiceMode};
    permanentList.unshift(item);
-   localStorage.setItem('mtaani_perm_v3', JSON.stringify(permanentList));
+   localStorage.setItem('orivo_perm_v3', JSON.stringify(permanentList));
    if(done===0){
     let vidEl=document.getElementById('aiCityVideo');
     if(file.type.startsWith('video')){ vidEl.style.display='block'; vidEl.src=dataUrl; vidEl.muted=false; vidEl.play().catch(()=>{vidEl.muted=true; vidEl.play();}); document.getElementById('aiStudio').style.backgroundImage=''; }
     else { vidEl.style.display='none'; document.getElementById('aiStudio').style.backgroundImage=`url('${dataUrl}')`; document.getElementById('aiStudio').style.backgroundSize='cover'; }
    }
    done++;
-   document.getElementById('permStatus').innerText='✅ NDANI YA EHAI SAVED: '+file.name+' ('+permanentList.length+') - Iko chini hapo';
+   document.getElementById('permStatus').innerText='✅ SAVED: '+file.name+' ('+permanentList.length+') - see the list below';
    renderPermanent();
   };
   reader.readAsDataURL(file);
@@ -266,22 +266,22 @@ function handlePermanentUpload(input){
 function renderPermanent(){
  if(!document.getElementById('permList')) return;
  let h='';
- if(permanentList.length===0){ h='<small style="color:#777;text-align:center;display:block;padding:10px">🔭 Hakuna kitu NDANI YA EHAI - Upload hapo juu - itakuja hapa chini na PLAY / CHAGUA / TOA / TUMA</small>'; }
+ if(permanentList.length===0){ h='<small style="color:#777;text-align:center;display:block;padding:10px">🔭 Nothing in the list yet - upload above and it will appear here with PLAY / CHOOSE / REMOVE / SEND</small>'; }
  else {
   permanentList.forEach((p,i)=>{
    h+=`<div class="ai-item">
     <div style="flex:1;min-width:120px"><b style="color:#ffcc00">📌 ${i+1}. ${p.name}</b><br><span class="small">${p.voice} • ${p.type.startsWith('video')?'VIDEO':'IMAGE'}</span></div>
     <div style="display:flex;gap:4px;flex-wrap:wrap">
-     <button onclick="playPermanent(${i})" style="width:auto;background:#00aaff;padding:6px 10px;font-size:11px">▶️ PLAY / CHAGUA</button>
-     <button onclick="sendOneToTV(${i})" style="width:auto;background:#ffcc00;color:#000;padding:6px 10px;font-size:11px">📤 TUMA TV</button>
-     <button onclick="deletePermanent(${i})" style="width:auto;background:red;padding:6px 10px;font-size:11px">❌ TOA - HATA PERMANENT</button>
+     <button onclick="playPermanent(${i})" style="width:auto;background:#00aaff;padding:6px 10px;font-size:11px">▶️ PLAY / CHOOSE</button>
+     <button onclick="sendOneToTV(${i})" style="width:auto;background:#ffcc00;color:#000;padding:6px 10px;font-size:11px">📤 SEND TO TV</button>
+     <button onclick="deletePermanent(${i})" style="width:auto;background:red;padding:6px 10px;font-size:11px">❌ REMOVE - PERMANENTLY</button>
     </div>
    </div>`;
   });
  }
  document.getElementById('permList').innerHTML=h;
  let powerBtn=document.getElementById('aiPowerBtn');
- if(powerBtn){ let saved=localStorage.getItem('mtaani_ai_on'); if(saved){ aiIsOn=saved!=='off'; powerBtn.textContent=aiIsOn?'🟢 EHAI ON - Bonyeza KUZIMA':'🔴 EHAI OFF - Bonyeza KUWASHA'; powerBtn.style.background=aiIsOn?'lime':'red'; } }
+ if(powerBtn){ let saved=localStorage.getItem('orivo_ai_on'); if(saved){ aiIsOn=saved!=='off'; powerBtn.textContent=aiIsOn?'🟢 AI ON - tap to turn OFF':'🔴 AI OFF - tap to turn ON'; powerBtn.style.background=aiIsOn?'lime':'red'; } }
 }
 function playPermanent(i){
  stopAI();
@@ -291,45 +291,45 @@ function playPermanent(i){
   if(p.type.startsWith('video')){ vidEl.style.display='block'; vidEl.src=p.data; vidEl.muted=false; vidEl.play().catch(()=>{vidEl.muted=true; vidEl.play();}); document.getElementById('aiStudio').style.backgroundImage=''; }
   else { vidEl.style.display='none'; document.getElementById('aiStudio').style.backgroundImage=`url('${p.data}')`; document.getElementById('aiStudio').style.backgroundSize='cover'; document.getElementById('aiStudio').style.backgroundPosition='center'; }
   setVoiceMode(p.voice);
-  let text=document.getElementById('customNews').value || `${p.voice.toUpperCase()} NEWS: ${p.name}. Breaking from Mtaani TV live.`;
-  document.getElementById('tickerText').innerText=`MTAANI TV NEWS • ${p.voice.toUpperCase()} • ${p.name} • ${text.substring(0,80)} • `;
+  let text=document.getElementById('customNews').value || `${p.voice.toUpperCase()} NEWS: ${p.name}. Breaking from Orivoclass TS live.`;
+  document.getElementById('tickerText').innerText=`ORIVOCLASS TS NEWS • ${p.voice.toUpperCase()} • ${p.name} • ${text.substring(0,80)} • `;
   speakText(text);
   let sel=permanentList.splice(i,1)[0];
   permanentList.unshift(sel);
-  localStorage.setItem('mtaani_perm_v3', JSON.stringify(permanentList));
+  localStorage.setItem('orivo_perm_v3', JSON.stringify(permanentList));
   renderPermanent();
  },300);
 }
 function deletePermanent(i){
- if(!confirm('FUTA hii NDANI YA EHAI? Hata kama ni ya permanent itatoka kabisa! - '+permanentList[i].name)) return;
+ if(!confirm('Remove this permanently? - '+permanentList[i].name)) return;
  stopAI();
  permanentList.splice(i,1);
- localStorage.setItem('mtaani_perm_v3', JSON.stringify(permanentList));
+ localStorage.setItem('orivo_perm_v3', JSON.stringify(permanentList));
  if(permanentList.length===0){ document.getElementById('aiCityVideo').src=''; document.getElementById('aiStudio').style.backgroundImage=''; }
  renderPermanent();
- document.getElementById('aiStatus').innerText='🗑️ Imefutwa NDANI YA EHAI na mtangazaji amesimama';
+ document.getElementById('aiStatus').innerText='🗑️ Removed from the list, and the presenter has stopped';
 }
 function clearAllPermanent(){
- if(!confirm('FUTA ZOTE NDANI YA EHAI? Permanent pia zote zitatoka!')) return;
+ if(!confirm('Delete ALL items from the list, including permanent ones?')) return;
  stopAI();
  permanentList=[];
- localStorage.removeItem('mtaani_perm_v3');
- localStorage.removeItem('mtaani_perm_v2');
+ localStorage.removeItem('orivo_perm_v3');
+ localStorage.removeItem('orivo_perm_v2');
  document.getElementById('aiCityVideo').src='';
  document.getElementById('aiStudio').style.backgroundImage='';
  renderPermanent();
- document.getElementById('aiStatus').innerText='🗑️ ZOTE ZIMEFUTWA NDANI YA EHAI';
+ document.getElementById('aiStatus').innerText='🗑️ ALL ITEMS DELETED';
 }
 function sendOneToTV(i){
  let p=permanentList[i];
- localStorage.setItem('mtaani_videos', JSON.stringify([{url:p.data, title:p.name}]));
- alert('📤 IMETUMWA DIRECT KWA TV: '+p.name+'\nSasa nenda 🚀 PUBLIC > 📤 TUMA KWA TV ili iende GitHub');
+ localStorage.setItem('orivo_videos', JSON.stringify([{url:p.data, title:p.name}]));
+ alert('📤 SENT DIRECT TO TV: '+p.name+'\nNow go to 🚀 PUBLIC > 📤 SEND TO TV to push it to GitHub');
 }
 function sendAllToTV(){
- if(permanentList.length===0) return alert('Hakuna kitu NDANI YA EHAI');
+ if(permanentList.length===0) return alert('Nothing in the list');
  let arr=permanentList.map(v=>({url:v.data, title:v.name}));
- localStorage.setItem('mtaani_videos', JSON.stringify(arr));
- alert('📤 ZOTE '+arr.length+' ZIMETUMWA NDANI YA LOCAL - Sasa nenda 🚀 PUBLIC > 📤 TUMA KWA TV');
+ localStorage.setItem('orivo_videos', JSON.stringify(arr));
+ alert('📤 ALL '+arr.length+' SAVED LOCALLY - Now go to 🚀 PUBLIC > 📤 SEND TO TV');
 }
 function splitTextSmart(text){
   let cleaned = text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -344,7 +344,7 @@ function splitTextSmart(text){
 }
 function playNextChunk(){
  if(speechQueue.length===0){
-   document.getElementById('aiStatus').innerText='✅ AMEMALIZA PARAGRAPHS ZOTE NDANI YA EHAI';
+   document.getElementById('aiStatus').innerText='✅ FINISHED ALL PARAGRAPHS';
    let btn=document.getElementById('muteBtn'); if(btn){ btn.innerText='⏸️ PAUSE / MUTE'; btn.style.background='#ff6600'; }
    isSpeakingQueue=false; isMuted=false; return;
  }
@@ -357,31 +357,31 @@ function playNextChunk(){
    let voice=getVoiceForMode(); if(voice) utter.voice=voice;
    if(voiceMode.includes('en')){ utter.lang='en-US'; utter.pitch=voiceMode.includes('female')?1.25:0.82; utter.rate=0.92; }
    else { utter.lang='sw-KE'; utter.pitch=voiceMode.includes('female')?1.15:0.72; utter.rate=0.90; }
-   utter.onend=()=>{ document.getElementById('aiStatus').innerText='▶️ Anasoma... zimebaki '+speechQueue.length+' NDANI YA EHAI'; setTimeout(playNextChunk, 150); };
+   utter.onend=()=>{ document.getElementById('aiStatus').innerText='▶️ Speaking... '+speechQueue.length+' left'; setTimeout(playNextChunk, 150); };
    utter.onerror=()=>{ setTimeout(playNextChunk, 400); };
-   document.getElementById('aiStatus').innerText='🎙️ ANAONGEA NDANI YA EHAI - ('+(speechQueue.length+1)+' left) - '+chunk.substring(0,70)+'...';
+   document.getElementById('aiStatus').innerText='🎙️ SPEAKING - ('+(speechQueue.length+1)+' left) - '+chunk.substring(0,70)+'...';
    synth.speak(utter);
  },100);
 }
 function speakText(text){
  if(!text) return;
- if(!aiIsOn){ document.getElementById('aiStatus').innerText='🔴 EHAI IMEZIMWA - Washa kwanza'; return; }
+ if(!aiIsOn){ document.getElementById('aiStatus').innerText='🔴 AI IS OFF - turn it on first'; return; }
  stopAI();
  speechQueue = splitTextSmart(text);
  if(speechQueue.length===0) speechQueue=[text];
- document.getElementById('aiStatus').innerText='🎙️ INAANDAA kusoma paragraphs '+speechQueue.length+' NDANI YA EHAI...';
+ document.getElementById('aiStatus').innerText='🎙️ PREPARING to read '+speechQueue.length+' paragraphs...';
  setTimeout(()=>{ playNextChunk(); }, 300);
 }
 function speakNews(i){
   let t=newsCache[i].title+'. '+(newsCache[i].description||'').replace(/<[^>]*>/g,'');
   document.getElementById('customNews').value=t;
-  document.getElementById('tickerText').innerText=`MTAANI TV NEWS • ${voiceMode.toUpperCase()} • ${t.substring(0,120)} • `;
-  localStorage.setItem('mtaani_last_news', t);
+  document.getElementById('tickerText').innerText=`ORIVOCLASS TS NEWS • ${voiceMode.toUpperCase()} • ${t.substring(0,120)} • `;
+  localStorage.setItem('orivo_last_news', t);
   speakText(t);
 }
 function speakCustom(){
   let t=document.getElementById('customNews').value.trim();
-  if(!t){alert('Andika habari NDANI YA EHAI');return;}
+  if(!t){alert('Type a news story first');return;}
   speakText(t);
 }
 function stopAI(){
@@ -389,7 +389,7 @@ function stopAI(){
   try{ synth.pause(); synth.cancel(); }catch{}
   try{ speechSynthesis.pause(); speechSynthesis.cancel(); }catch{}
   setTimeout(()=>{ try{ synth.cancel(); speechSynthesis.cancel(); }catch{} },150);
-  document.getElementById('aiStatus').innerText='⏹️ STOP KABISA NDANI YA EHAI - AMESIMAMA';
+  document.getElementById('aiStatus').innerText='⏹️ STOPPED - the presenter is silent';
   let btn=document.getElementById('muteBtn'); if(btn){ btn.innerText='⏸️ PAUSE / MUTE'; btn.style.background='#ff6600'; }
 }
 function toggleMute(){
@@ -397,20 +397,20 @@ function toggleMute(){
  if(!isMuted){
    isMuted=true;
    try{ synth.pause(); speechSynthesis.pause(); }catch{}
-   btn.innerText='🔊 ENDELEA / UNMUTE'; btn.style.background='#00b300';
-   document.getElementById('aiStatus').innerText='⏸️ PAUSED NDANI YA EHAI - zimebaki '+speechQueue.length;
+   btn.innerText='🔊 RESUME / UNMUTE'; btn.style.background='#00b300';
+   document.getElementById('aiStatus').innerText='⏸️ PAUSED - '+speechQueue.length+' left';
  } else {
    isMuted=false;
    try{ synth.resume(); speechSynthesis.resume(); }catch{}
    btn.innerText='⏸️ PAUSE / MUTE'; btn.style.background='#ff6600';
-   document.getElementById('aiStatus').innerText='▶️ Anaendelea NDANI YA EHAI... zimebaki '+speechQueue.length;
+   document.getElementById('aiStatus').innerText='▶️ Resuming... '+speechQueue.length+' left';
    if(!isSpeakingQueue && speechQueue.length>0) playNextChunk();
  }
 }
-// FIX YA KUSANYA NEWS - SASA INAFANYA 100%
+// NEWS FETCH - tries several proxies, then falls back to placeholder items you can edit
 async function fetchNews(){
- document.getElementById('aiStatus').innerText='⏳ Inavuta Google News KE NDANI YA EHAI...';
- document.getElementById('newsList').innerHTML='<small style="color:#aaa">⏳ Inajaribu njia 6...</small>';
+ document.getElementById('aiStatus').innerText='⏳ Fetching Google News...';
+ document.getElementById('newsList').innerHTML='<small style="color:#aaa">⏳ Trying 6 sources...</small>';
  let rss='https://news.google.com/rss?hl=sw&gl=KE&ceid=KE:sw';
  let rssEn='https://news.google.com/rss?hl=en-KE&gl=KE&ceid=KE:en';
  let apis=[
@@ -423,7 +423,7 @@ async function fetchNews(){
  ];
  for(let api of apis){
   try{
-   document.getElementById('aiStatus').innerText='⏳ Inajaribu: '+api.substring(0,40)+'...';
+   document.getElementById('aiStatus').innerText='⏳ Trying: '+api.substring(0,40)+'...';
    let r=await fetch(api);
    if(!r.ok) continue;
    let txt=await r.text();
@@ -441,115 +441,115 @@ async function fetchNews(){
    }
    if(items && items.length>0){
      newsCache=items.slice(0,12);
-     let h=''; newsCache.forEach((n,i)=>{ h+=`<div class="list-item"><span><b>${n.title.substring(0,100)}...</b><br><span class="small">${n.pubDate||''}</span></span><div style="display:flex;gap:4px"><button class="blue" style="width:auto" onclick="speakNews(${i})">▶️ SOMA</button><button class="green" style="width:auto;background:#ffcc00;color:#000" onclick="speakNews(${i}); setTimeout(()=>pushAIToTV(),1000)">📺 SOMA+TUMA TV</button></div></div>`; });
+     let h=''; newsCache.forEach((n,i)=>{ h+=`<div class="list-item"><span><b>${n.title.substring(0,100)}...</b><br><span class="small">${n.pubDate||''}</span></span><div style="display:flex;gap:4px"><button class="blue" style="width:auto" onclick="speakNews(${i})">▶️ READ</button><button class="green" style="width:auto;background:#ffcc00;color:#000" onclick="speakNews(${i}); setTimeout(()=>pushAIToTV(),1000)">📺 READ + SEND TO TV</button></div></div>`; });
      document.getElementById('newsList').innerHTML=h;
-     document.getElementById('aiStatus').innerText='✅ Habari '+newsCache.length+' ziko NDANI YA EHAI - Google imekubali!';
+     document.getElementById('aiStatus').innerText='✅ '+newsCache.length+' news items loaded';
      return;
    }
   }catch(e){ console.log('API fail', api, e); continue; }
  }
- // FALLBACK - KAMA GOOGLE IMEKATAA KABISA
- document.getElementById('newsList').innerHTML=`<div class="list-item"><span><b>🔥 MTAANI TV BREAKING: Serikali yatangaza mabadiliko mapya Nairobi</b><br><span class="small">Fallback news - Google imezima, tumia hii</span></span><button class="blue" style="width:auto" onclick="speakNewsFallback(0)">▶️ SOMA</button></div><div class="list-item"><span><b>⚽ MCHEZO: Harambee Stars yajipanga kwa AFCON 2027 nyumbani</b></span><button class="blue" style="width:auto" onclick="speakNewsFallback(1)">▶️ SOMA</button></div><div class="list-item"><span><b>💼 BIZZ: Biashara ya Mtaani - Soko la Gikomba lapaa moto</b></span><button class="blue" style="width:auto" onclick="speakNewsFallback(2)">▶️ SOMA</button></div>`;
- document.getElementById('aiStatus').innerText='⚠️ Google imezima - Nimeweka fallback news NDANI YA EHAI - Andika yako mwenyewe pia';
+ // FALLBACK - if Google cannot be reached, use these placeholders (edit them in the box below)
+ document.getElementById('newsList').innerHTML=`<div class="list-item"><span><b>📰 Placeholder: Local news headline 1</b><br><span class="small">Fallback - Google is unreachable. Replace with your own text.</span></span><button class="blue" style="width:auto" onclick="speakNewsFallback(0)">▶️ READ</button></div><div class="list-item"><span><b>⚽ Placeholder: Sports headline 2</b></span><button class="blue" style="width:auto" onclick="speakNewsFallback(1)">▶️ READ</button></div><div class="list-item"><span><b>💼 Placeholder: Business headline 3</b></span><button class="blue" style="width:auto" onclick="speakNewsFallback(2)">▶️ READ</button></div>`;
+ document.getElementById('aiStatus').innerText='⚠️ Google is unreachable - placeholder news loaded. Type your own news below';
  newsCache=[
-   {title:"MTAANI TV BREAKING: Serikali yatangaza mabadiliko mapya Nairobi, maendeleo makubwa katika sekta ya barabara na maji safi kwa wananchi wote wa mtaa", description:"Habari kamili kutoka serikalini. Waziri amesema miradi yote ya barabara za mtaani itakamilika ndani ya miezi sita ijayo. Wananchi wamepongeza hatua hii. Maendeleo haya yataleta ajira kwa vijana wengi. Serikali pia inapanga kujenga masoko mapya ya kisasa."},
-   {title:"MCHEZO: Harambee Stars yajipanga kwa AFCON 2027 nyumbani, kocha mpya atangaza kikosi kipya chenye wachezaji vijana", description:"Kikosi cha Harambee Stars kimeanza mazoezi makali kwa ajili ya AFCON 2027 ambayo itafanyika Kenya, Uganda na Tanzania. Kocha amesema vijana wa mtaani ndio nguzo ya timu ya taifa. Mashabiki wamejaa matumaini makubwa."},
-   {title:"BIZZ: Biashara ya Mtaani - Soko la Gikomba lapaa moto, wafanyabiashara wadogo wapata hasara kubwa lakini serikali yaahidi msaada", description:"Biashara ndogo ndogo ndio uti wa mgongo wa uchumi wa mtaa. Wafanyabiashara wa Gikomba wameomba serikali iwaongezee mikopo ya riba nafuu. Soko la mitumba limekuwa na changamoto lakini bado linaendelea kuwa chanzo kikuu cha ajira."}
+   {title:"Placeholder: Local news headline 1", description:"Replace this text with the news story you want the presenter to read."},
+   {title:"Placeholder: Sports headline 2", description:"Replace this text with the sports story you want the presenter to read."},
+   {title:"Placeholder: Business headline 3", description:"Replace this text with the business story you want the presenter to read."}
  ];
 }
 function speakNewsFallback(i){
   let t=newsCache[i].title+'. '+newsCache[i].description;
   document.getElementById('customNews').value=t;
-  document.getElementById('tickerText').innerText=`MTAANI TV NEWS • ${voiceMode.toUpperCase()} • ${t.substring(0,100)} • `;
+  document.getElementById('tickerText').innerText=`ORIVOCLASS TS NEWS • ${voiceMode.toUpperCase()} • ${t.substring(0,100)} • `;
   speakText(t);
 }
 async function pushAIToTV(){
- if(!aiIsOn) return alert('🔴 EHAI IMEZIMWA NDANI YA EHAI - Washa kwanza');
+ if(!aiIsOn) return alert('🔴 AI IS OFF - turn it on first');
  let txt = document.getElementById('customNews').value.trim();
  if(speechQueue && speechQueue.length>0){
    txt = speechQueue.join(' ') + ' ' + txt;
  }
  if(!txt || txt.length<10){
-   txt = localStorage.getItem('mtaani_last_news') || document.getElementById('tickerText').innerText || 'MTAANI TV NEWS LIVE NDANI YA EHAI';
+   txt = localStorage.getItem('orivo_last_news') || document.getElementById('tickerText').innerText || 'ORIVOCLASS TS NEWS LIVE';
  }
- if(newsCache && newsCache.length>0 && txt.includes('MTAANI TV NEWS LIVE')){
+ if(newsCache && newsCache.length>0 && txt.includes('ORIVOCLASS TS NEWS LIVE')){
    txt = newsCache.map(n=>n.title+'. '+(n.description||'').replace(/<[^>]*>/g,'')).join('. ');
  }
  let ticker = document.getElementById('tickerText').innerText || txt.substring(0,120);
  let data={live:true, type:'ai-studio', aiText: txt, aiTextFull: txt, ticker: ticker, voice: voiceMode, permanent: permanentList, aiOn: aiIsOn, time: Date.now(), newsCount: newsCache? newsCache.length:0 };
  let ok=await pushFile('live.json', JSON.stringify(data,null,2));
- if(ok){ alert('✅ NEWS ZIMEENDA TV - NDANI YA EHAI - '+txt.length+' chars - '+voiceMode.toUpperCase()); document.getElementById('aiStatus').innerText='✅ NEWS ZIMETUMWA TV - '+txt.substring(0,80); }
- else { alert('❌ Imeshindwa - angalia Token'); }
+ if(ok){ alert('✅ NEWS SENT TO TV - '+txt.length+' chars - '+voiceMode.toUpperCase()); document.getElementById('aiStatus').innerText='✅ NEWS SENT TO TV - '+txt.substring(0,80); }
+ else { alert('❌ Failed - check your token'); }
 }
 async function loadCtrl(){ try{ let r=await fetch('assistant_control.json?v='+Date.now()); if(r.ok) ctrlData=await r.json(); }catch{} document.getElementById('ctrlKey').value=ctrlData.token; updateCtrlStatus(); }
-function updateCtrlStatus(){ let enabled=ctrlData.enabled; document.getElementById('ctrlStatus').innerHTML=enabled? `✅ <b style="color:#00e676">IMEWASHWA</b> - Key: <b style="color:#ffcc00">${ctrlData.token}</b>` : `⛔ <b style="color:#ff4444">IMEZIMWA</b>`; let base=location.origin+location.pathname.replace('admin.html',''); let link=base+'assistance.html?key='+ctrlData.token; document.getElementById('linkOut').innerText=link; }
-function downloadCtrl(){ let blob=new Blob([JSON.stringify(ctrlData,null,2)],{type:'application/json'}); let url=URL.createObjectURL(blob); document.getElementById('ctrlDownload').innerHTML=`<a href="${url}" download="assistant_control.json" style="display:block;background:#00e676;color:#000;padding:14px;border-radius:10px;text-align:center;font-weight:900;text-decoration:none;margin-top:12px">⬇️ PAKUA assistant_control.json</a>`; }
-async function toggleMsaidizi(on){ ctrlData.enabled=on; ctrlData.token=document.getElementById('ctrlKey').value.trim()||ctrlData.token; updateCtrlStatus(); downloadCtrl(); document.getElementById('autoMsg').innerText= on? '⏳ Inatuma GitHub...' : '⏳ Inazima...'; await pushCtrlDirect(); }
-function refreshKey(){ let newKey='MTAANI-'+Math.random().toString(36).substring(2,7).toUpperCase()+'-'+Date.now().toString().slice(-4); ctrlData.token=newKey; ctrlData.enabled=true; document.getElementById('ctrlKey').value=newKey; updateCtrlStatus(); downloadCtrl(); }
-async function refreshKeyAndPush(){ refreshKey(); document.getElementById('autoMsg').innerText='⏳ REFRESH + Inatuma...'; await pushCtrlDirect(); }
-function copyLink(){ let link=document.getElementById('linkOut').innerText; navigator.clipboard.writeText(link).then(()=>alert('✅ Link Copied:\n'+link)); }
-async function pushCtrlDirect(){ let token=localStorage.getItem('gh_token')||''; if(!token){ document.getElementById('autoMsg').innerText='⚠️ Weka Token kwanza'; return false; } let ok=await pushFile('assistant_control.json', JSON.stringify(ctrlData,null,2)); document.getElementById('autoMsg').innerText= ok? '✅ AUTO IMETUMWA GITHUB!' : '❌ Imeshindwa'; return ok; }
+function updateCtrlStatus(){ let enabled=ctrlData.enabled; document.getElementById('ctrlStatus').innerHTML=enabled? `✅ <b style="color:#00e676">ON</b> - Key: <b style="color:#ffcc00">${ctrlData.token}</b>` : `⛔ <b style="color:#ff4444">OFF</b>`; let base=location.origin+location.pathname.replace('admin.html',''); let link=base+'assistance.html?key='+ctrlData.token; document.getElementById('linkOut').innerText=link; }
+function downloadCtrl(){ let blob=new Blob([JSON.stringify(ctrlData,null,2)],{type:'application/json'}); let url=URL.createObjectURL(blob); document.getElementById('ctrlDownload').innerHTML=`<a href="${url}" download="assistant_control.json" style="display:block;background:#00e676;color:#000;padding:14px;border-radius:10px;text-align:center;font-weight:900;text-decoration:none;margin-top:12px">⬇️ DOWNLOAD assistant_control.json</a>`; }
+async function toggleMsaidizi(on){ ctrlData.enabled=on; ctrlData.token=document.getElementById('ctrlKey').value.trim()||ctrlData.token; updateCtrlStatus(); downloadCtrl(); document.getElementById('autoMsg').innerText= on? '⏳ Sending to GitHub...' : '⏳ Turning off...'; await pushCtrlDirect(); }
+function refreshKey(){ let newKey='ORIVO-'+Math.random().toString(36).substring(2,7).toUpperCase()+'-'+Date.now().toString().slice(-4); ctrlData.token=newKey; ctrlData.enabled=true; document.getElementById('ctrlKey').value=newKey; updateCtrlStatus(); downloadCtrl(); }
+async function refreshKeyAndPush(){ refreshKey(); document.getElementById('autoMsg').innerText='⏳ Refreshing + sending...'; await pushCtrlDirect(); }
+function copyLink(){ let link=document.getElementById('linkOut').innerText; navigator.clipboard.writeText(link).then(()=>alert('✅ Link copied:\n'+link)); }
+async function pushCtrlDirect(){ let token=localStorage.getItem('gh_token')||''; if(!token){ document.getElementById('autoMsg').innerText='⚠️ Enter your token first'; return false; } let ok=await pushFile('assistant_control.json', JSON.stringify(ctrlData,null,2)); document.getElementById('autoMsg').innerText= ok? '✅ AUTO SENT TO GITHUB!' : '❌ Failed'; return ok; }
 function showTab(id,btnId){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btnId)document.getElementById(btnId).classList.add('active');}
 function openVCat(cat,btnId){document.querySelectorAll('[id^=vcat-]').forEach(b=>b.classList.remove('active'));document.getElementById('vcat-'+cat).classList.add('active');document.querySelectorAll('[id^=vc-]').forEach(b=>b.classList.remove('active'));if(btnId)document.getElementById(btnId).classList.add('active');}
 function extractID(t){ if(!t) return null; t=t.trim(); if(t.includes('@')||t.toLowerCase().includes('/channel/')||t.toLowerCase().includes('/c/')) return null; if(/^[a-zA-Z0-9_-]{11}$/.test(t)) return t; let m=t.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/); if(m) return m[1]; if(t.includes('facebook.com')||t.includes('fb.watch')) return t; try{let u=new URL(t);let v=u.searchParams.get('v');if(v&&v.length===11) return v;}catch{} return t.length>5? t : null; }
 async function fetchTitle(){ let raw=document.getElementById('link').value; let id=extractID(raw); if(!id||id.includes('facebook')) return; try{let r=await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id);let d=await r.json();if(d.title)document.getElementById('title').value=d.title;}catch{} }
 async function fetchTitleCat(cat){ let raw=document.getElementById('link-'+cat).value; let id=extractID(raw); if(!id||id.includes('facebook')||id.includes('fb.watch')) return; try{let r=await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id);let d=await r.json();if(d.title){document.getElementById('title-'+cat).value=d.title;}}catch{} }
-function saveToken(){let t=document.getElementById('token').value.trim();if(t.length<10){alert('Weka token');return;}localStorage.setItem('gh_token',t);localStorage.setItem('gh_owner',document.getElementById('owner').value);localStorage.setItem('gh_repo',document.getElementById('repo').value);document.getElementById('tokenStatus').innerHTML='<span class="ok">✅ Token Saved!</span>';}
-function loadToken(){let s=localStorage.getItem('gh_token')||'';document.getElementById('token').value=s;document.getElementById('owner').value=localStorage.getItem('gh_owner')||'musauvincent76-source';document.getElementById('repo').value=localStorage.getItem('gh_repo')||'Mtaani-tv';}
-function saveLocal(){localStorage.setItem('mtaani_videos',JSON.stringify(videos));Object.keys(videosByCat).forEach(c=>localStorage.setItem('mtaani_videos_'+c,JSON.stringify(videosByCat[c])));localStorage.setItem('mtaani_ads',JSON.stringify(ads));localStorage.setItem('mtaani_owner',JSON.stringify(ownerData));localStorage.setItem('mtaani_cat_enabled',JSON.stringify(catEnabled));localStorage.setItem('mtaani_guests',JSON.stringify(guests));localStorage.setItem('mtaani_bg',currentBg);localStorage.setItem('mtaani_host_featured',hostFeatured);}
-function renderVideos(){let h="";videos.forEach((v,i)=>{h+=`<div class="list-item"><span><b>${v.title}</b></span><button class="red" onclick="deleteMain(${i})">X</button></div>`});document.getElementById('vlist').innerHTML=h||"Hakuna";updateCount('gen');saveLocal();}
-function renderVideosCat(cat){let h="";videosByCat[cat].forEach((v,i)=>{h+=`<div class="list-item"><span><b>${v.title}</b><br><span class="small">${v.id.substring(0,50)}</span></span><button class="red" onclick="deleteCat('${cat}',${i})">X</button></div>`});document.getElementById('vlist-'+cat).innerHTML=h||"Hakuna";updateCount(cat);saveLocal();}
-async function autoPushVideos(){let all=[...videos];Object.keys(videosByCat).forEach(c=>{if(catEnabled[c]){videosByCat[c].forEach(v=>all.push(v));}});let pretty=JSON.stringify(all,null,2);document.getElementById('out').value=pretty;let token=localStorage.getItem('gh_token')||'';if(!token)return;document.getElementById('pushStatus').innerText="🗑️ Inafuta GitHub...";let ok=await pushFile('videos.json',pretty);if(ok)document.getElementById('pushStatus').innerHTML='<span class="ok">✅ IMEFUTWA GITHUB PIA!</span>';}
-function deleteMain(i){if(!confirm('Futa?'))return;videos.splice(i,1);saveLocal();renderVideos();autoPushVideos();}
-function deleteCat(cat,i){if(!confirm('Futa hii ya '+cat.toUpperCase()+'?'))return;videosByCat[cat].splice(i,1);saveLocal();renderVideosCat(cat);autoPushVideos();}
-function updateCount(cat){let c=cat==='gen'?videos.length:videosByCat[cat].length;let el=document.getElementById('count-'+cat);if(el)el.innerText=c+' video';}
-function addVideo(playNow=false){let raw=document.getElementById('link').value.trim();let id=extractID(raw);if(!id){alert("Link mbaya");return;}let title=document.getElementById('title').value.trim()||"MTAANI - "+id.substring(0,15);let video={id:id,title:title,duration:300};if(playNow){videos.unshift(video);}else{videos.push(video);}document.getElementById('link').value="";document.getElementById('title').value="";renderVideos();if(playNow)alert('▶️ JUU! Nenda PUBLIC > TUMA');}
-function addVideoCat(cat,playNow=false){let raw=document.getElementById('link-'+cat).value.trim();let id=extractID(raw);if(!id){alert("Link mbaya");return;}let title=document.getElementById('title-'+cat).value.trim()||cat.toUpperCase()+" - "+id.substring(0,15);let video={id:id,title:title,category:cat,duration:300};if(playNow){videosByCat[cat].unshift(video);}else{videosByCat[cat].push(video);}catEnabled[cat]=true;let b=document.getElementById('sw-'+cat);if(b){b.innerText='ON 🟢';b.style.background='#00b300';}document.getElementById('link-'+cat).value="";document.getElementById('title-'+cat).value="";renderVideosCat(cat);}
-function renderAds(){let h="";ads.forEach((a,i)=>{h+=`<div class="list-item"><span><b>${a.title}</b> - ${a.msg}</span><button class="red" onclick="ads.splice(${i},1);saveLocal();renderAds()">X</button></div>`});document.getElementById('alist').innerHTML=h||"Hakuna";saveLocal();}
+function saveToken(){let t=document.getElementById('token').value.trim();if(t.length<10){alert('Enter a token');return;}localStorage.setItem('gh_token',t);localStorage.setItem('gh_owner',document.getElementById('owner').value);localStorage.setItem('gh_repo',document.getElementById('repo').value);document.getElementById('tokenStatus').innerHTML='<span class="ok">✅ Token saved!</span>';}
+function loadToken(){let s=localStorage.getItem('gh_token')||'';document.getElementById('token').value=s;document.getElementById('owner').value=localStorage.getItem('gh_owner')||'mtaanitech';document.getElementById('repo').value=localStorage.getItem('gh_repo')||'Orivoclass-Ts';}
+function saveLocal(){localStorage.setItem('orivo_videos',JSON.stringify(videos));Object.keys(videosByCat).forEach(c=>localStorage.setItem('orivo_videos_'+c,JSON.stringify(videosByCat[c])));localStorage.setItem('orivo_ads',JSON.stringify(ads));localStorage.setItem('orivo_owner',JSON.stringify(ownerData));localStorage.setItem('orivo_cat_enabled',JSON.stringify(catEnabled));localStorage.setItem('orivo_guests',JSON.stringify(guests));localStorage.setItem('orivo_bg',currentBg);localStorage.setItem('orivo_host_featured',hostFeatured);}
+function renderVideos(){let h="";videos.forEach((v,i)=>{h+=`<div class="list-item"><span><b>${v.title}</b></span><button class="red" onclick="deleteMain(${i})">X</button></div>`});document.getElementById('vlist').innerHTML=h||"None";updateCount('gen');saveLocal();}
+function renderVideosCat(cat){let h="";videosByCat[cat].forEach((v,i)=>{h+=`<div class="list-item"><span><b>${v.title}</b><br><span class="small">${v.id.substring(0,50)}</span></span><button class="red" onclick="deleteCat('${cat}',${i})">X</button></div>`});document.getElementById('vlist-'+cat).innerHTML=h||"None";updateCount(cat);saveLocal();}
+async function autoPushVideos(){let all=[...videos];Object.keys(videosByCat).forEach(c=>{if(catEnabled[c]){videosByCat[c].forEach(v=>all.push(v));}});let pretty=JSON.stringify(all,null,2);document.getElementById('out').value=pretty;let token=localStorage.getItem('gh_token')||'';if(!token)return;document.getElementById('pushStatus').innerText="🗑️ Updating GitHub...";let ok=await pushFile('videos.json',pretty);if(ok)document.getElementById('pushStatus').innerHTML='<span class="ok">✅ GITHUB UPDATED TOO!</span>';}
+function deleteMain(i){if(!confirm('Delete?'))return;videos.splice(i,1);saveLocal();renderVideos();autoPushVideos();}
+function deleteCat(cat,i){if(!confirm('Delete this '+cat.toUpperCase()+' item?'))return;videosByCat[cat].splice(i,1);saveLocal();renderVideosCat(cat);autoPushVideos();}
+function updateCount(cat){let c=cat==='gen'?videos.length:videosByCat[cat].length;let el=document.getElementById('count-'+cat);if(el)el.innerText=c+' videos';}
+function addVideo(playNow=false){let raw=document.getElementById('link').value.trim();let id=extractID(raw);if(!id){alert("Invalid link");return;}let title=document.getElementById('title').value.trim()||"MAIN - "+id.substring(0,15);let video={id:id,title:title,duration:300};if(playNow){videos.unshift(video);}else{videos.push(video);}document.getElementById('link').value="";document.getElementById('title').value="";renderVideos();if(playNow)alert('▶️ Moved to the top! Now go to PUBLIC > SEND');}
+function addVideoCat(cat,playNow=false){let raw=document.getElementById('link-'+cat).value.trim();let id=extractID(raw);if(!id){alert("Invalid link");return;}let title=document.getElementById('title-'+cat).value.trim()||cat.toUpperCase()+" - "+id.substring(0,15);let video={id:id,title:title,category:cat,duration:300};if(playNow){videosByCat[cat].unshift(video);}else{videosByCat[cat].push(video);}catEnabled[cat]=true;let b=document.getElementById('sw-'+cat);if(b){b.innerText='ON 🟢';b.style.background='#00b300';}document.getElementById('link-'+cat).value="";document.getElementById('title-'+cat).value="";renderVideosCat(cat);}
+function renderAds(){let h="";ads.forEach((a,i)=>{h+=`<div class="list-item"><span><b>${a.title}</b> - ${a.msg}</span><button class="red" onclick="ads.splice(${i},1);saveLocal();renderAds()">X</button></div>`});document.getElementById('alist').innerHTML=h||"None";saveLocal();}
 function addAd(){ads.push({title:document.getElementById('adTitle').value,msg:document.getElementById('adMsg').value,contact:document.getElementById('adContact').value});renderAds();}
-function saveOwner(){ownerData={tvName:document.getElementById('tvName').value,ownerName:document.getElementById('ownerName').value,ticker:document.getElementById('ticker').value};localStorage.setItem('mtaani_owner',JSON.stringify(ownerData));document.getElementById('ownerStatus').innerHTML='<span class="ok">✅ Saved</span>';}
+function saveOwner(){ownerData={tvName:document.getElementById('tvName').value,ownerName:document.getElementById('ownerName').value,ticker:document.getElementById('ticker').value};localStorage.setItem('orivo_owner',JSON.stringify(ownerData));document.getElementById('ownerStatus').innerHTML='<span class="ok">✅ Saved</span>';}
 function toggleCat(cat){catEnabled[cat]=!catEnabled[cat];let btn=document.getElementById('sw-'+cat);if(btn){btn.innerText=catEnabled[cat]? 'ON 🟢' : 'OFF 🔴';btn.style.background=catEnabled[cat]? '#00b300' : '#cc0000';}saveLocal();}
 function addGuest(){ let name=document.getElementById('guestName').value.trim()||"Guest "+(guests.length+1); guests.push({id:Date.now(),name:name,showOnTV:true,muted:false}); document.getElementById('guestName').value=""; renderGuests(); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
-function renderGuests(){ let h=""; if(guests.length===0){ h='<small style="color:#aaa">Hakuna guest</small>'; } guests.forEach((g,i)=>{ h+=`<div class="killer-box"><div style="display:flex;justify-content:space-between"><b>👤 ${g.name}</b><span style="font-size:10px;color:${g.showOnTV?'#00ff00':'#ff4444'}">${g.showOnTV?'ON TV':'HIDDEN'}</span></div><div style="display:flex;gap:4px;margin-top:6px"><button onclick="toggleGuestTV(${i})" style="flex:1;padding:6px;font-size:10px;background:${g.showOnTV?'#0066ff':'#333'}">${g.showOnTV?'🔵 FICHA':'🔵 ONYESHA TV'}</button><button onclick="toggleGuestMute(${i})" style="flex:1;padding:6px;font-size:10px;background:${g.muted?'#ff6600':'#222'}">${g.muted?'🔊 WASHIA':'🔇 ZIMA'}</button><button onclick="kickGuest(${i})" style="flex:1;padding:6px;font-size:10px;background:#cc0000">🥾 FUKUZA</button></div></div>`; }); document.getElementById('guestsList').innerHTML=h; }
+function renderGuests(){ let h=""; if(guests.length===0){ h='<small style="color:#aaa">None</small>'; } guests.forEach((g,i)=>{ h+=`<div class="killer-box"><div style="display:flex;justify-content:space-between"><b>👤 ${g.name}</b><span style="font-size:10px;color:${g.showOnTV?'#00ff00':'#ff4444'}">${g.showOnTV?'ON TV':'HIDDEN'}</span></div><div style="display:flex;gap:4px;margin-top:6px"><button onclick="toggleGuestTV(${i})" style="flex:1;padding:6px;font-size:10px;background:${g.showOnTV?'#0066ff':'#333'}">${g.showOnTV?'🔵 HIDE':'🔵 SHOW ON TV'}</button><button onclick="toggleGuestMute(${i})" style="flex:1;padding:6px;font-size:10px;background:${g.muted?'#ff6600':'#222'}">${g.muted?'🔊 UNMUTE':'🔇 MUTE'}</button><button onclick="kickGuest(${i})" style="flex:1;padding:6px;font-size:10px;background:#cc0000">🥾 REMOVE</button></div></div>`; }); document.getElementById('guestsList').innerHTML=h; }
 function toggleGuestTV(i){ guests[i].showOnTV=!guests[i].showOnTV; renderGuests(); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
 function toggleGuestMute(i){ guests[i].muted=!guests[i].muted; renderGuests(); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
-function kickGuest(i){ if(!confirm('Mfukuze '+guests[i].name+'?')) return; guests.splice(i,1); renderGuests(); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
-function toggleHostFeature(){ hostFeatured=!hostFeatured; let btn=document.getElementById('btnFeature'); btn.innerText= hostFeatured? '⭐ FEATURE USO WANGU - ON' : '⭐ FEATURE OFF'; btn.style.background= hostFeatured? '#ffcc00' : '#333'; btn.style.color= hostFeatured? '#000' : '#fff'; saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
+function kickGuest(i){ if(!confirm('Remove '+guests[i].name+'?')) return; guests.splice(i,1); renderGuests(); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
+function toggleHostFeature(){ hostFeatured=!hostFeatured; let btn=document.getElementById('btnFeature'); btn.innerText= hostFeatured? '⭐ FEATURE MY VIDEO - ON' : '⭐ FEATURE OFF'; btn.style.background= hostFeatured? '#ffcc00' : '#333'; btn.style.color= hostFeatured? '#000' : '#fff'; saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
 function setBg(url){ currentBg=url; let layer=document.getElementById('bgLayer'); if(url){ layer.style.backgroundImage=`url('${url}')`; } else { layer.style.backgroundImage=''; } document.querySelectorAll('.bg-item').forEach(b=>b.classList.remove('active')); if(event && event.currentTarget) event.currentTarget.classList.add('active'); saveLocal(); if(tvLiveActive) pushLiveStatus(true); }
 function loadAll(){
- try{let v=localStorage.getItem('mtaani_videos');if(v)videos=JSON.parse(v);}catch{}
- Object.keys(videosByCat).forEach(c=>{try{let vv=localStorage.getItem('mtaani_videos_'+c);if(vv)videosByCat[c]=JSON.parse(vv);}catch{}});
- try{let ce=localStorage.getItem('mtaani_cat_enabled');if(ce)catEnabled=JSON.parse(ce);}catch{}
- try{let a=localStorage.getItem('mtaani_ads');if(a)ads=JSON.parse(a);}catch{}
- try{let o=localStorage.getItem('mtaani_owner');if(o){ownerData=JSON.parse(o);document.getElementById('tvName').value=ownerData.tvName;document.getElementById('ownerName').value=ownerData.ownerName;document.getElementById('ticker').value=ownerData.ticker;}}catch{}
- try{let g=localStorage.getItem('mtaani_guests');if(g)guests=JSON.parse(g);}catch{}
- currentBg=localStorage.getItem('mtaani_bg')||""; if(currentBg){ document.getElementById('bgLayer').style.backgroundImage=`url('${currentBg}')`; }
- let hf=localStorage.getItem('mtaani_host_featured'); if(hf!==null) hostFeatured=hf==='true';
- let vm=localStorage.getItem('mtaani_voice'); if(vm){ voiceMode=vm; setTimeout(()=>setVoiceMode(vm),600); }
- let savedOn=localStorage.getItem('mtaani_ai_on'); if(savedOn!==null) aiIsOn=savedOn!=='off';
+ try{let v=localStorage.getItem('orivo_videos');if(v)videos=JSON.parse(v);}catch{}
+ Object.keys(videosByCat).forEach(c=>{try{let vv=localStorage.getItem('orivo_videos_'+c);if(vv)videosByCat[c]=JSON.parse(vv);}catch{}});
+ try{let ce=localStorage.getItem('orivo_cat_enabled');if(ce)catEnabled=JSON.parse(ce);}catch{}
+ try{let a=localStorage.getItem('orivo_ads');if(a)ads=JSON.parse(a);}catch{}
+ try{let o=localStorage.getItem('orivo_owner');if(o){ownerData=JSON.parse(o);document.getElementById('tvName').value=ownerData.tvName;document.getElementById('ownerName').value=ownerData.ownerName;document.getElementById('ticker').value=ownerData.ticker;}}catch{}
+ try{let g=localStorage.getItem('orivo_guests');if(g)guests=JSON.parse(g);}catch{}
+ currentBg=localStorage.getItem('orivo_bg')||""; if(currentBg){ document.getElementById('bgLayer').style.backgroundImage=`url('${currentBg}')`; }
+ let hf=localStorage.getItem('orivo_host_featured'); if(hf!==null) hostFeatured=hf==='true';
+ let vm=localStorage.getItem('orivo_voice'); if(vm){ voiceMode=vm; setTimeout(()=>setVoiceMode(vm),600); }
+ let savedOn=localStorage.getItem('orivo_ai_on'); if(savedOn!==null) aiIsOn=savedOn!=='off';
  if(permanentList.length>0){
    let last = permanentList[0];
    if(last.type && last.type.startsWith('video')){ let v=document.getElementById('aiCityVideo'); v.src=last.data; v.muted=true; v.play().catch(()=>{}); }
    else if(last.data){ document.getElementById('aiStudio').style.backgroundImage=`url('${last.data}')`; document.getElementById('aiStudio').style.backgroundSize='cover'; }
  }
  renderVideos();Object.keys(videosByCat).forEach(c=>{renderVideosCat(c);let btn=document.getElementById('sw-'+c);if(btn){btn.innerText=catEnabled[c]? 'ON 🟢' : 'OFF 🔴';btn.style.background=catEnabled[c]? '#00b300' : '#cc0000';}});renderAds();renderGuests();loadToken();loadCtrl(); renderPermanent();
- let btnF=document.getElementById('btnFeature'); if(btnF){ btnF.innerText=hostFeatured?'⭐ FEATURE USO WANGU - ON':'⭐ FEATURE OFF'; btnF.style.background=hostFeatured?'#ffcc00':'#333'; }
- let btnP=document.getElementById('aiPowerBtn'); if(btnP){ btnP.textContent=aiIsOn?'🟢 EHAI ON - Bonyeza KUZIMA':'🔴 EHAI OFF - Bonyeza KUWASHA'; btnP.style.background=aiIsOn?'lime':'red'; }
+ let btnF=document.getElementById('btnFeature'); if(btnF){ btnF.innerText=hostFeatured?'⭐ FEATURE MY VIDEO - ON':'⭐ FEATURE OFF'; btnF.style.background=hostFeatured?'#ffcc00':'#333'; }
+ let btnP=document.getElementById('aiPowerBtn'); if(btnP){ btnP.textContent=aiIsOn?'🟢 AI ON - tap to turn OFF':'🔴 AI OFF - tap to turn ON'; btnP.style.background=aiIsOn?'lime':'red'; }
 }
 loadAll();
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-async function pushFile(fn,content){let token=localStorage.getItem('gh_token')||'';let owner=document.getElementById('owner').value;let repo=document.getElementById('repo').value;if(!token){document.getElementById('pushStatus').innerText="❌ Weka Token!";return false;}document.getElementById('pushStatus').innerText="⏳ Inatuma "+fn+"...";try{let url=`https://api.github.com/repos/${owner}/${repo}/contents/${fn}`;let sha=null;try{let r=await fetch(url,{headers:{Authorization:`token ${token}`}});if(r.ok){let j=await r.json();sha=j.sha;}}catch{}let res=await fetch(url,{method:'PUT',headers:{Authorization:`token ${token}`,"Content-Type":"application/json"},body:JSON.stringify({message:`Update ${fn}`,content:b64(content),sha:sha})});if(res.ok)return true;let d=await res.json();document.getElementById('pushStatus').innerText="❌ "+d.message;return false;}catch(e){document.getElementById('pushStatus').innerText="❌ "+e.message;return false;}}
-async function pushAll(){let all=[...videos];Object.keys(videosByCat).forEach(c=>{if(catEnabled[c]){videosByCat[c].forEach(v=>all.push(v));}});if(all.length===0){alert('⚠️ Hakuna video');return;}let pretty=JSON.stringify(all,null,2);document.getElementById('out').value=pretty;document.getElementById('pushStatus').innerHTML='<span class="ok">✅ Imejaa ('+all.length+' videos) - Inatuma...</span>';let token=localStorage.getItem('gh_token')||'';if(!token||token.length<10){document.getElementById('pushStatus').innerHTML='⚠️ Token hakuna';return;}let ok1=await pushFile('videos.json',pretty);let ok2=await pushFile('owner.json',JSON.stringify(ownerData,null,2));let ok3=await pushFile('categories.json',JSON.stringify(catEnabled,null,2));let ok4=await pushFile('assistant_control.json',JSON.stringify(ctrlData,null,2));if(ok1)document.getElementById('pushStatus').innerHTML='<span class="ok">✅ IMEENDA TV - ('+all.length+' videos)!</span>';}
+async function pushFile(fn,content){let token=localStorage.getItem('gh_token')||'';let owner=document.getElementById('owner').value;let repo=document.getElementById('repo').value;if(!token){document.getElementById('pushStatus').innerText="❌ Enter your token!";return false;}document.getElementById('pushStatus').innerText="⏳ Sending "+fn+"...";try{let url=`https://api.github.com/repos/${owner}/${repo}/contents/${fn}`;let sha=null;try{let r=await fetch(url,{headers:{Authorization:`token ${token}`}});if(r.ok){let j=await r.json();sha=j.sha;}}catch{}let res=await fetch(url,{method:'PUT',headers:{Authorization:`token ${token}`,"Content-Type":"application/json"},body:JSON.stringify({message:`Update ${fn}`,content:b64(content),sha:sha})});if(res.ok)return true;let d=await res.json();document.getElementById('pushStatus').innerText="❌ "+d.message;return false;}catch(e){document.getElementById('pushStatus').innerText="❌ "+e.message;return false;}}
+async function pushAll(){let all=[...videos];Object.keys(videosByCat).forEach(c=>{if(catEnabled[c]){videosByCat[c].forEach(v=>all.push(v));}});if(all.length===0){alert('⚠️ No videos');return;}let pretty=JSON.stringify(all,null,2);document.getElementById('out').value=pretty;document.getElementById('pushStatus').innerHTML='<span class="ok">✅ Loaded ('+all.length+' videos) - sending...</span>';let token=localStorage.getItem('gh_token')||'';if(!token||token.length<10){document.getElementById('pushStatus').innerHTML='⚠️ No token';return;}let ok1=await pushFile('videos.json',pretty);let ok2=await pushFile('owner.json',JSON.stringify(ownerData,null,2));let ok3=await pushFile('categories.json',JSON.stringify(catEnabled,null,2));let ok4=await pushFile('assistant_control.json',JSON.stringify(ctrlData,null,2));if(ok1)document.getElementById('pushStatus').innerHTML='<span class="ok">✅ SENT TO TV - ('+all.length+' videos)!</span>';}
 function copyOut(){let o=document.getElementById('out');o.select();document.execCommand('copy');alert('✅ Copied!');}
 function toggleFullLive(){document.getElementById('live').classList.toggle('fullscreen');}
-function switchCamera(){currentFacing=currentFacing==='user'?'environment':'user';document.getElementById('liveMsg').innerText='📷 '+(currentFacing==='user'?'FRONT':'BACK')+' - Bonyeza ANZA CAMERA tena';}
+function switchCamera(){currentFacing=currentFacing==='user'?'environment':'user';document.getElementById('liveMsg').innerText='📷 '+(currentFacing==='user'?'FRONT':'BACK')+' - tap START CAMERA again';}
 function genShareLink(){let link=`https://vdo.ninja/?view=${currentRoom}&cleanoutput&transparent&noheader`;document.getElementById('shareLink').value=link;localStorage.setItem('live_room',currentRoom);return link;}
-function refreshLiveLink(){ currentRoom="MtaaniTV-LIVE-"+Math.random().toString(36).toUpperCase().substring(2,6)+"-"+Date.now().toString().slice(-4); genShareLink(); document.getElementById('liveMsg').innerText='🔄 LINK MPYA VDO.NINJA'; }
-function copyShareLink(){let l=document.getElementById('shareLink');if(!l.value)genShareLink();navigator.clipboard.writeText(l.value).then(()=>alert('✅ Copied VIEW LINK:\n'+l.value));}
-function start3hrTimer(){clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);liveEndTime=Date.now()+(3*60*60*1000);localStorage.setItem('live_end',liveEndTime);document.getElementById('liveTimerDisplay').style.display='block';liveTimerInterval=setInterval(()=>{let left=liveEndTime-Date.now();if(left<=0){clearInterval(liveTimerInterval);document.getElementById('liveTimerDisplay').innerText='⏹️ LIVE IMEISHA';autoStopLive();return;}let h=Math.floor(left/3600000);let m=Math.floor((left%3600000)/60000);let s=Math.floor((left%60000)/1000);document.getElementById('liveTimerDisplay').innerText=`🔴 LIVE: ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s left`;},1000);autoStopTimeout=setTimeout(()=>{autoStopLive();},3*60*60*1000);}
-async function autoStopLive(){alert('⏹️ 3 HRS ZIMEISHA!');await pushLiveStatus(false);document.getElementById('jitsiContainer').innerHTML='';document.getElementById('liveTimerDisplay').style.display='none';localStorage.removeItem('live_end');clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);}
-function startLive(){ let container=document.getElementById('jitsiContainer'); let facing=currentFacing==='user'?'user':'environment'; let pushURL=`https://vdo.ninja/?push=${currentRoom}&webcam&autostart&cleanoutput&transparent&maxviewers=10&facing=${facing}&stereo`; container.innerHTML=`<iframe src="${pushURL}" allow="camera;microphone;fullscreen;display-capture;autoplay" style="width:100%;height:100%;border:0;background:#000"></iframe>`; document.getElementById('liveMsg').innerHTML='<span class="ok">📷 CAMERA IMEWAKA - Sasa bonyeza 🟢 WASHIA KWA TV</span>'; }
-function startLiveCat(cat){openVCat(cat,'vc-'+cat);showTab('live','btn-live');currentRoom="MtaaniTV-"+cat.toUpperCase()+"-"+Date.now();localStorage.setItem('live_room',currentRoom);startLive();}
-async function pushLiveStatus(isLive){ tvLiveActive=isLive; let room=localStorage.getItem('live_room')||currentRoom; let data={live:isLive, room:room, vdo_push:`https://vdo.ninja/?push=${room}&webcam&autostart`, vdo_view:`https://vdo.ninja/?view=${room}&cleanoutput&transparent&noheader`, type:"vdo-ninja", bg:currentBg, hostFeatured:hostFeatured, guests:guests, time:Date.now(), endTime:isLive?liveEndTime:0}; if(isLive &&!liveEndTime){ start3hrTimer(); data.endTime=liveEndTime; } let ok=await pushFile('live.json', JSON.stringify(data,null,2)); document.getElementById('liveMsg').innerHTML=isLive?'<span class="ok">🔴 LIVE IMEWASHWA KWA TV!</span>':'<span class="ok">⏹️ LIVE IMEZIMWA</span>'; if(!isLive){clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);document.getElementById('liveTimerDisplay').style.display='none';localStorage.removeItem('live_end');} return ok; }
-async function clearAllBundles(){ if(!confirm('FUTA BUNDLES ZOTE?')) return; videos=[]; Object.keys(videosByCat).forEach(c=>videosByCat[c]=[]); localStorage.setItem('mtaani_videos','[]'); Object.keys(videosByCat).forEach(c=>localStorage.setItem('mtaani_videos_'+c,'[]')); renderVideos(); Object.keys(videosByCat).forEach(c=>renderVideosCat(c)); let empty='[{"id":"4EDkfksVFdE","title":"MTAANI TV LIVE","duration":300}]'; document.getElementById('out').value=empty; let ok=await pushFile('videos.json',empty); if(ok){ alert('✅ BUNDLES ZOTE ZIMEFUTWA!'); } }
+function refreshLiveLink(){ currentRoom="OrivoclassTS-LIVE-"+Math.random().toString(36).toUpperCase().substring(2,6)+"-"+Date.now().toString().slice(-4); genShareLink(); document.getElementById('liveMsg').innerText='🔄 NEW VDO.NINJA LINK'; }
+function copyShareLink(){let l=document.getElementById('shareLink');if(!l.value)genShareLink();navigator.clipboard.writeText(l.value).then(()=>alert('✅ VIEW LINK copied:\n'+l.value));}
+function start3hrTimer(){clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);liveEndTime=Date.now()+(3*60*60*1000);localStorage.setItem('live_end',liveEndTime);document.getElementById('liveTimerDisplay').style.display='block';liveTimerInterval=setInterval(()=>{let left=liveEndTime-Date.now();if(left<=0){clearInterval(liveTimerInterval);document.getElementById('liveTimerDisplay').innerText='⏹️ LIVE ENDED';autoStopLive();return;}let h=Math.floor(left/3600000);let m=Math.floor((left%3600000)/60000);let s=Math.floor((left%60000)/1000);document.getElementById('liveTimerDisplay').innerText=`🔴 LIVE: ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s left`;},1000);autoStopTimeout=setTimeout(()=>{autoStopLive();},3*60*60*1000);}
+async function autoStopLive(){alert('⏹️ 3 HOURS ENDED!');await pushLiveStatus(false);document.getElementById('jitsiContainer').innerHTML='';document.getElementById('liveTimerDisplay').style.display='none';localStorage.removeItem('live_end');clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);}
+function startLive(){ let container=document.getElementById('jitsiContainer'); let facing=currentFacing==='user'?'user':'environment'; let pushURL=`https://vdo.ninja/?push=${currentRoom}&webcam&autostart&cleanoutput&transparent&maxviewers=10&facing=${facing}&stereo`; container.innerHTML=`<iframe src="${pushURL}" allow="camera;microphone;fullscreen;display-capture;autoplay" style="width:100%;height:100%;border:0;background:#000"></iframe>`; document.getElementById('liveMsg').innerHTML='<span class="ok">📷 CAMERA STARTED - now tap 🟢 TURN ON FOR TV</span>'; }
+function startLiveCat(cat){openVCat(cat,'vc-'+cat);showTab('live','btn-live');currentRoom="OrivoclassTS-"+cat.toUpperCase()+"-"+Date.now();localStorage.setItem('live_room',currentRoom);startLive();}
+async function pushLiveStatus(isLive){ tvLiveActive=isLive; let room=localStorage.getItem('live_room')||currentRoom; let data={live:isLive, room:room, vdo_push:`https://vdo.ninja/?push=${room}&webcam&autostart`, vdo_view:`https://vdo.ninja/?view=${room}&cleanoutput&transparent&noheader`, type:"vdo-ninja", bg:currentBg, hostFeatured:hostFeatured, guests:guests, time:Date.now(), endTime:isLive?liveEndTime:0}; if(isLive &&!liveEndTime){ start3hrTimer(); data.endTime=liveEndTime; } let ok=await pushFile('live.json', JSON.stringify(data,null,2)); document.getElementById('liveMsg').innerHTML=isLive?'<span class="ok">🔴 LIVE IS ON FOR TV!</span>':'<span class="ok">⏹️ LIVE IS OFF</span>'; if(!isLive){clearInterval(liveTimerInterval);clearTimeout(autoStopTimeout);document.getElementById('liveTimerDisplay').style.display='none';localStorage.removeItem('live_end');} return ok; }
+async function clearAllBundles(){ if(!confirm('DELETE ALL BUNDLES?')) return; videos=[]; Object.keys(videosByCat).forEach(c=>videosByCat[c]=[]); localStorage.setItem('orivo_videos','[]'); Object.keys(videosByCat).forEach(c=>localStorage.setItem('orivo_videos_'+c,'[]')); renderVideos(); Object.keys(videosByCat).forEach(c=>renderVideosCat(c)); let empty='[{"id":"4EDkfksVFdE","title":"ORIVOCLASS TS LIVE","duration":300}]'; document.getElementById('out').value=empty; let ok=await pushFile('videos.json',empty); if(ok){ alert('✅ ALL BUNDLES DELETED!'); } }
 </script></body></html>
