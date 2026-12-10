@@ -1,8 +1,8 @@
 {
-  "news": true,
+  "news": false,
   "bizz": false,
   "mchezo": false,
   "music": false,
   "drama": false,
-  "gen": true
+  "gen": false
 }
