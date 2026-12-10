@@ -1,7 +1,7 @@
 {
-  "name": "MTAANI TV - TRUE LIVE 24/7",
-  "short_name": "MTAANI TV",
-  "description": "MTAANI TV - LIVE 24/7 - News, Bizz, Mchezo, Music, Drama",
+  "name": "Orivoclass TV - True Live 24/7",
+  "short_name": "Orivoclass TV",
+  "description": "Orivoclass TV - Live 24/7 news, sports, music and entertainment",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

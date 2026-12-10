@@ -1,149 +1,59 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google-site-verification" content="MPWJBG4Z3559fo4kfVNjprYd7njqGzLxVZPPvD5yI7U" />
-<title>MTAANI TV - TRUE LIVE</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5278728730786811" crossorigin="anonymous"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:sans-serif;min-height:100vh;display:flex;flex-direction:column}
-header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff6600}header b{font-size:26px;letter-spacing:2px;font-weight:900}header b span{color:#ff6600}.badge{background:red;padding:6px 12px;border-radius:15px;font-size:11px;font-weight:900;animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}
-#wrap{flex:1;position:relative;background:#000;min-height:65vh}
-#player{width:100%;height:100%;position:absolute;top:0;left:0}
-#liveWrap{width:100%;height:100%;position:absolute;top:0;left:0;display:none;z-index:5;background:#000}
-#liveBg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;filter:brightness(1.15) contrast(1.1) saturate(1.3);z-index:1}
-#liveVdo{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2}
-#liveVdo iframe{width:100%;height:100%;border:0;background:#000}
-#aiView{position:absolute;top:0;left:0;width:100%;height:100%;z-index:3;display:none;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,rgba(0,0,0,0.8))}
-#aiView video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-#clock{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.75);padding:6px 12px;border-radius:6px;font-weight:900;font-size:14px;z-index:10;border:1px solid #ff6600;color:#ffcc00}
-.bar{padding:12px 16px;background:#0a1430;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff6600}#title{font-weight:900;font-size:15px;color:#ffcc00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
-#tick{height:36px;background:#0a2a8a;display:flex;align-items:center;overflow:hidden;border-top:2px solid #fff;border-bottom:2px solid #ff6600}#tick span{white-space:nowrap;padding-left:100%;animation:s 35s linear infinite;font-weight:900}@keyframes s{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-#ad-box{padding:18px;text-align:center;font-weight:900;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:3px solid #000;background:#ffcc00;color:#000}
-#progress{height:8px;background:#222;position:relative}#progress div{height:100%;background:linear-gradient(90deg,#ff6600,#ffcc00);width:0%;transition:width 0.5s linear}
-#progress b{position:absolute;right:6px;top:-18px;font-size:10px;color:#ffcc00}
-#liveBadge{position:absolute;top:12px;left:12px;background:red;color:#fff;padding:5px 14px;border-radius:20px;font-weight:900;font-size:13px;z-index:20;display:none;animation:blink 1s infinite}
-#playNowBadge{position:absolute;top:12px;right:12px;background:#00ff00;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px;z-index:30;display:none;animation:blink 1s infinite}
-#tiktokBtn{position:absolute;top:56px;right:12px;left:auto;background:linear-gradient(90deg,#000,#ff0050);color:#fff;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:1.5px solid #fff;width:auto}
-#fifaBtn{position:absolute;top:56px;left:12px;background:#38bdf8;color:#000;padding:7px 16px;border-radius:20px;font-weight:900;font-size:12px;z-index:40;display:flex;justify-content:center;align-items:center;gap:6px;text-decoration:none;border:2px solid #fff;box-shadow:0 0 15px rgba(56,189,248,0.7)}
-</style></head><body>
-<header><b>MTAANI <span>TV</span></b><span class="badge" id="badge">● LIVE</span></header>
-<div id="wrap">
-<div id="player"></div>
-<div id="liveWrap"><div id="liveBg"></div><div id="liveVdo"></div><div id="aiView"><video id="aiCity" loop muted autoplay playsinline></video><div style="padding:15px;background:linear-gradient(transparent,#001a44);border-top:3px solid #ffcc00"><h2 id="aiText" style="color:#fff;font-size:14px">MTAANI TV AI LIVE</h2></div></div></div>
-<div id="liveBadge">🔴 TRUE LIVE</div>
-<div id="playNowBadge">▶️ PLAY NOW</div>
-<!-- ONE FIFA LINK ADDED HERE - YOUR REQUEST -->
-<a id="fifaBtn" href="https://www.plus.fifa.com/" target="_blank">⚽ FIFA+ FREE LIVE</a>
-<a id="tiktokBtn" href="https://www.tiktok.com/@mtaani_tv/live" target="_blank"><span>🔴 TIKTOK LIVE</span><b>LIVE ▶️</b></a>
-<div id="clock">00:00:00</div>
-<div id="unmuteBtn" onclick="unmuteNow()" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffcc00;color:#000;padding:12px 22px;border-radius:30px;font-weight:900;font-size:16px;z-index:99;cursor:pointer;border:3px solid #000;box-shadow:0 0 20px rgba(0,0,0,0.8);">🔊 TAP TO UNMUTE</div>
-</div>
-<div id="progress"><b id="ptext">0%</b><div id="pbar"></div></div>
-<div class="bar"><span id="title">MTAANI TV LIVE...</span><span id="count">LIVE</span></div>
-<div id="tick"><span id="ticker">MTAANI TV TRUE LIVE 24/7 | TILL 3624692 | 0751 768763</span></div>
-<div id="ad-box"><h2 id="adT">📢 ADVERTISE HERE!</h2><p id="adM">1000+ LIVE Viewers</p><span id="adC" style="background:#000;color:#ffcc00;padding:5px 12px;border-radius:20px;margin-top:8px;display:inline-block">💰 TILL: 3624692</span></div>
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-function extractID(t){if(!t)return null;t=t.trim();if(/^[a-zA-Z0-9_-]{11}$/.test(t))return t;let m=t.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);if(m)return m[1];try{let u=new URL(t);let v=u.searchParams.get('v');if(v&&v.length===11)return v;}catch{}let x=t.match(/[a-zA-Z0-9_-]{11}/);return x?x[0]:null;}
-let player,list=[],isLiveMode=false,isPlayNowMode=false,lastVideoId="",_lastIdx=-1,playNowVideo=null;const LOOP_START=new Date('2025-01-01T00:00:00Z').getTime();
-async function getVideos(){try{let r=await fetch('videos.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();let f=d.map(v=>{let raw=v.id||v.url||'';let vid=extractID(raw);if(!vid)return null;return{id:vid,raw:raw,dur:parseInt(v.duration)||300,title:v.title||'MTAANI TV'}}).filter(v=>v!==null);if(f.length>0)return f;}catch(e){}return[{id:'4EDkfksVFdE',dur:300,title:'MTAANI TV'}];}
-function getLivePos(total){return Math.floor((Date.now()-LOOP_START)/1000)%total}
-function findV(pos){let a=0;for(let i=0;i<list.length;i++){if(pos<a+list[i].dur)return{index:i,seek:pos-a,start:a};a+=list[i].dur}return{index:0,seek:0,start:0}}
-function playEntry(idx,seek){if(!list[idx])return;try{player.loadVideoById({videoId:list[idx].id,startSeconds:seek||0})}catch{}}
-function playPlayNow(v){try{player.loadVideoById({videoId:v.id,startSeconds:0});setTimeout(()=>{try{player.unMute();player.setVolume(100);player.playVideo();var b=document.getElementById('unmuteBtn');if(b) b.style.display='none';}catch{}},1000)}catch{}}
-function updateUI(idx){if(!list[idx]||isLiveMode)return;document.getElementById('title').innerText=list[idx].title;document.getElementById('ticker').innerText=list[idx].title.toUpperCase()+" | MTAANI TV TRUE LIVE | TILL 3624692"}
-function updateUIFromVideo(v){document.getElementById('title').innerText=v.title;document.getElementById('ticker').innerText=v.title.toUpperCase()+" | MTAANI TV TRUE LIVE | TILL 3624692"}
-async function checkLive(){
- try{
-  let r=await fetch('live.json?v='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw 'no live';
-  let d=await r.json();
-  if(d.live){
-    startPublicLive(d);
-  }else{
-    if(isLiveMode) stopPublicLive();
-  }
- }catch{
-  if(isLiveMode) stopPublicLive();
- }
-}
-function startPublicLive(data){
- isLiveMode=true;
- document.getElementById('player').style.display='none';
- document.getElementById('liveWrap').style.display='block';
- document.getElementById('liveBadge').style.display='block';
- if(data.bg){
-   document.getElementById('liveBg').style.backgroundImage='url('+data.bg+')';
-   document.getElementById('liveBg').style.display='block';
- }else{
-   document.getElementById('liveBg').style.backgroundImage='';
- }
- if(data.type==='ai-studio'){
-   document.getElementById('badge').innerText='● AI LIVE';
-   document.getElementById('badge').style.background='#ffcc00';
-   document.getElementById('badge').style.color='#000';
-   document.getElementById('title').innerText='🤖 AI NEWS LIVE';
-   document.getElementById('ticker').innerText=(data.aiText||'MTAANI TV AI LIVE').toUpperCase()+' | TILL 3624692';
-   document.getElementById('count').innerText='AI LIVE';
-   document.getElementById('pbar').style.width='100%';
-   document.getElementById('ptext').innerText='AI LIVE';
-   document.getElementById('liveBadge').innerText='🤖 AI LIVE';
-   document.getElementById('liveVdo').style.display='none';
-   document.getElementById('aiView').style.display='flex';
-   document.getElementById('aiText').innerText=data.aiText||'MTAANI TV AI LIVE';
-   if(data.permanent && data.permanent.length>0){
-     let last=data.permanent[data.permanent.length-1];
-     if(last.type && last.type.startsWith('video')){
-       let v=document.getElementById('aiCity');
-       v.style.display='block';
-       v.src=last.data;
-       v.play().catch(()=>{});
-     }else if(last.data){
-       document.getElementById('liveBg').style.backgroundImage='url('+last.data+')';
-     }
-   }
-   return;
- }
- let viewUrl = data.vdo_view || data.view || (data.room? 'https://vdo.ninja/?view='+data.room+'&cleanoutput&transparent&noheader' : '');
- if(!viewUrl){
-   stopPublicLive();
-   return;
- }
- document.getElementById('badge').innerText='● TRUE LIVE 3HRS';
- document.getElementById('badge').style.background='#00b300';
- document.getElementById('badge').style.color='#fff';
- document.getElementById('title').innerText='🔴 TRUE LIVE - EVERYONE TOGETHER';
- document.getElementById('ticker').innerText='🔴 TRUE LIVE - EVERYONE TOGETHER - 3HRS | TILL 3624692';
- document.getElementById('count').innerText='LIVE 3HRS';
- document.getElementById('pbar').style.width='100%';
- document.getElementById('ptext').innerText='LIVE';
- document.getElementById('liveBadge').innerText='🔴 TRUE LIVE';
- document.getElementById('aiView').style.display='none';
- document.getElementById('liveVdo').style.display='block';
- document.getElementById('liveVdo').innerHTML='<iframe src="'+viewUrl+'" allow="camera;microphone;fullscreen;display-capture;autoplay" allowfullscreen></iframe>';
-}
-function stopPublicLive(){
- isLiveMode=false;
- document.getElementById('player').style.display='block';
- document.getElementById('liveWrap').style.display='none';
- document.getElementById('liveBadge').style.display='none';
- document.getElementById('liveVdo').innerHTML='';
- document.getElementById('aiView').style.display='none';
- document.getElementById('badge').innerText='● LIVE';
- document.getElementById('badge').style.background='red';
- document.getElementById('badge').style.color='#fff';
- if(player&&list.length>0){
-   let total=list.reduce((s,x)=>s+x.dur,0);
-   let live=findV(getLivePos(total));
-   try{playEntry(live.index,live.seek)}catch{}
- }
-}
-async function checkNewVideos(){if(isLiveMode)return;try{let newList=await getVideos();if(newList.length===0)return;if(!lastVideoId){lastVideoId=newList[0].raw;list=newList;return}let newFirst=newList[0].raw;if(newFirst!==lastVideoId){list=newList;lastVideoId=newFirst;playNowVideo=newList[0];isPlayNowMode=true;document.getElementById('playNowBadge').style.display='block';document.getElementById('playNowBadge').innerText='▶️ PLAY NOW: '+playNowVideo.title.substring(0,25);document.getElementById('count').innerText='PLAY NOW';updateUIFromVideo(playNowVideo);if(player)playPlayNow(playNowVideo)}else{if(isPlayNowMode)return;list=newList}}catch(e){}}
-function unmuteNow(){try{if(player){player.unMute();player.setVolume(100);player.playVideo();}var b=document.getElementById('unmuteBtn');if(b) b.style.display='none';}catch{}}
-function onYouTubeIframeAPIReady(){getVideos().then(v=>{list=v;if(list.length>0)lastVideoId=list[0].raw;let total=list.reduce((s,x)=>s+x.dur,0);let live=findV(getLivePos(total));_lastIdx=live.index;updateUI(live.index);document.getElementById('count').innerText='LIVE';player=new YT.Player('player',{playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,fs:0,disablekb:1,vq:'small'},events:{onReady:e=>{playEntry(live.index,live.seek);},onError:e=>{document.getElementById('ptext').innerText='SKIPPING...';setTimeout(()=>{goNext()},800)},onStateChange:e=>{if(e.data===0){if(isPlayNowMode){isPlayNowMode=false;playNowVideo=null;document.getElementById('playNowBadge').style.display='none';let total=list.reduce((s,x)=>s+x.dur,0);let live=findV(getLivePos(total));_lastIdx=live.index;updateUI(live.index);document.getElementById('count').innerText='LIVE';playEntry(live.index,live.seek);return}if(!isLiveMode)goNext()}}}});setInterval(()=>{if(isLiveMode){document.getElementById('pbar').style.width='100%';document.getElementById('ptext').innerText='LIVE';return}if(isPlayNowMode){try{let curT=player.getCurrentTime();let durT=player.getDuration();if(durT>0){let pct=Math.floor((curT/durT)*100);document.getElementById('pbar').style.width=pct+'%';document.getElementById('ptext').innerText='PLAY NOW '+pct+'%'}}catch{}return}try{let curT=player.getCurrentTime();let durT=player.getDuration();if(durT>0){let idx=_lastIdx>=0?_lastIdx:0;if(list[idx])list[idx].dur=Math.floor(durT);let pct=Math.floor((curT/durT)*100);if(pct>=0&&pct<=100){document.getElementById('pbar').style.width=pct+'%';document.getElementById('ptext').innerText=pct+'%'}} }catch{}},1000);setInterval(checkLive,4000);setInterval(checkNewVideos,3000);checkLive()});}
-function goNext(){if(isLiveMode||isPlayNowMode)return;try{_lastIdx++;if(_lastIdx>=list.length)_lastIdx=0;playEntry(_lastIdx,0);updateUI(_lastIdx);document.getElementById('count').innerText='LIVE';}catch(e){setTimeout(goNext,1000)}}
-function updateClock(){let now=new Date();document.getElementById('clock').innerText=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0')}setInterval(updateClock,1000);updateClock();
-document.addEventListener('click',()=>{unmuteNow()});
-document.addEventListener('touchstart',()=>{unmuteNow()},{once:true});
-async function loadAds(){let ads=[];try{let r=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});let d=await r.json();if(Array.isArray(d)&&d.length>0)ads=d}catch{}if(!ads.length)ads=[{title:'📢 ADVERTISE HERE!',msg:'1000+ LIVE Viewers',contact:'💰 TILL: 3624692'}];let i=0;function show(){let a=ads[i%ads.length];document.getElementById('adT').innerText=a.title;document.getElementById('adM').innerText=a.msg;document.getElementById('adC').innerText=a.contact;i++}show();setInterval(show,5000)}loadAds();
-</script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orivoclass TV - True Live</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5278728730786811" crossorigin="anonymous"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:sans-serif;min-height:100vh;display:flex;flex-direction:column}
+    header{background:#001a4d;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff6600}header b{font-size:26px;letter-spacing:2px;font-weight:900}header b span{color:#ff6600}.badge{background:red;color:#fff;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:900}
+    #wrap{flex:1;position:relative;background:#000;min-height:65vh}#player,#liveWrap{width:100%;height:100%;position:absolute;top:0;left:0}#liveWrap{display:none;z-index:5;background:#000}
+    #liveBg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1}#liveVdo{position:absolute;inset:0;z-index:2}#liveVdo iframe{width:100%;height:100%;border:0;background:#000}
+    #aiView{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,rgba(0,0,0,.8))}#aiView video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    #clock{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.75);padding:6px 12px;border-radius:6px;font-weight:900;font-size:14px;z-index:10;border:1px solid #ff6600;color:#ffcc00}
+    .bar{padding:12px 16px;background:#0a1430;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff6600}#title{font-weight:900;font-size:15px;color:#ffcc00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #tick{height:36px;background:#0a2a8a;display:flex;align-items:center;overflow:hidden;border-top:2px solid #fff;border-bottom:2px solid #ff6600}#tick span{white-space:nowrap;padding-left:100%;animation:ticker 20s linear infinite}@keyframes ticker{to{transform:translateX(-100%)}}
+    #ad-box{padding:18px;text-align:center;font-weight:900;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:3px solid #000;background:#ffcc00;color:#000}
+    #progress{height:8px;background:#222}#progress div{height:100%;background:linear-gradient(90deg,#ff6600,#ffcc00);width:0%;transition:width .5s linear}
+    #liveBadge,#playNowBadge{position:absolute;top:12px;border-radius:20px;padding:5px 14px;font-weight:900;z-index:20}#liveBadge{left:12px;background:red}#playNowBadge{right:12px;background:#00ff00;color:#000;display:none}
+  </style>
+</head>
+<body>
+  <header><b>ORIVO<span>CLASS TV</span></b><span class="badge" id="badge">● LIVE</span></header>
+  <div id="wrap">
+    <div id="player"></div>
+    <div id="liveWrap">
+      <div id="liveBg"></div><div id="liveVdo"></div>
+      <div id="aiView"><video id="aiCity" loop muted autoplay playsinline></video><div id="aiText" style="padding:15px;font-weight:900"></div></div>
+      <div id="liveBadge" style="display:none">🔴 TRUE LIVE</div><div id="playNowBadge">▶️ PLAY NOW</div>
+      <div id="clock">00:00:00</div>
+    </div>
+  </div>
+  <div id="progress"><div id="pbar"></div></div>
+  <div class="bar"><span id="title">Orivoclass TV Live</span><span id="count">LIVE</span></div>
+  <div id="tick"><span id="ticker">ORIVOCLASS TV • TRUE LIVE 24/7 • NEWS • SPORTS • ENTERTAINMENT</span></div>
+  <div id="ad-box"><h2>Advertise Here</h2><p>Reach live viewers</p></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player, list=[], isLiveMode=false, lastVideoId='', lastIndex=-1;
+    const LOOP_START=new Date('2025-01-01T00:00:00Z').getTime();
+    function extractID(value){if(!value)return null;value=value.trim();if(/^[A-Za-z0-9_-]{11}$/.test(value))return value;const match=value.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return match?match[1]:null}
+    async function getVideos(){try{const response=await fetch('videos.json?v='+Date.now(),{cache:'no-store'});const data=await response.json();return data.map(v=>{const raw=v.id||v.url||'';const id=extractID(raw);return id?{id,title:v.title||'Orivoclass Video',raw,duration:Number(v.duration)||360}:null}).filter(Boolean)}catch{return[]}}
+    function findPosition(total){const position=Math.floor((Date.now()-LOOP_START)/1000)%total;let elapsed=0;for(let i=0;i<list.length;i++){if(position<elapsed+list[i].duration)return{index:i,seek:position-elapsed};elapsed+=list[i].duration}return{index:0,seek:0}}
+    function updateUI(index){if(!list[index]||isLiveMode)return;document.getElementById('title').textContent=list[index].title;document.getElementById('ticker').textContent=list[index].title.toUpperCase()+' • ORIVOCLASS TV TRUE LIVE';}
+    function playEntry(index,seek=0){if(!list[index])return;try{player.loadVideoById({videoId:list[index].id,startSeconds:seek})}catch{}}
+    async function checkLive(){try{const response=await fetch('live.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw 0;const data=await response.json();if(data.live)startPublicLive(data);else if(isLiveMode)stopPublicLive()}catch{if(isLiveMode)stopPublicLive()}}
+    function startPublicLive(data){isLiveMode=true;document.getElementById('player').style.display='none';document.getElementById('liveWrap').style.display='block';document.getElementById('liveBadge').style.display='block';
+      if(data.bg){document.getElementById('liveBg').style.backgroundImage='url('+data.bg+')';document.getElementById('liveBg').style.display='block'}else document.getElementById('liveBg').style.backgroundImage='';
+      if(data.type==='ai-studio'){document.getElementById('badge').textContent='● AI LIVE';document.getElementById('title').textContent='AI News Live';document.getElementById('ticker').textContent=(data.aiText||'ORIVOCLASS TV AI LIVE').toUpperCase();document.getElementById('count').textContent='AI LIVE';document.getElementById('liveVdo').style.display='none';document.getElementById('aiView').style.display='flex';document.getElementById('aiText').textContent=data.aiText||'ORIVOCLASS TV AI LIVE';return}
+      const viewUrl=data.vdo_view||data.view||(data.room?'https://vdo.ninja/?view='+data.room+'&cleanoutput&transparent&noheader':'');if(!viewUrl)return stopPublicLive();document.getElementById('badge').textContent='● TRUE LIVE';document.getElementById('title').textContent='True Live';document.getElementById('ticker').textContent='ORIVOCLASS TV • TRUE LIVE';document.getElementById('count').textContent='LIVE';document.getElementById('aiView').style.display='none';document.getElementById('liveVdo').style.display='block';document.getElementById('liveVdo').innerHTML='<iframe src="'+viewUrl+'" allow="camera;microphone;fullscreen;display-capture;autoplay" allowfullscreen></iframe>'}
+    function stopPublicLive(){isLiveMode=false;document.getElementById('player').style.display='block';document.getElementById('liveWrap').style.display='none';document.getElementById('liveBadge').style.display='none';document.getElementById('liveVdo').innerHTML='';document.getElementById('aiView').style.display='none';document.getElementById('badge').textContent='● LIVE';if(player&&list.length){const total=list.reduce((sum,item)=>sum+item.duration,0);const live=findPosition(total);playEntry(live.index,live.seek)}}
+    function onYouTubeIframeAPIReady(){getVideos().then(videos=>{list=videos;if(!list.length)return;const total=list.reduce((sum,item)=>sum+item.duration,0);const live=findPosition(total);lastIndex=live.index;player=new YT.Player('player',{height:'100%',width:'100%',videoId:list[live.index].id,playerVars:{autoplay:1,mute:1,controls:1,rel:0},events:{onReady:e=>{e.target.loadVideoById({videoId:list[live.index].id,startSeconds:live.seek});e.target.playVideo();updateUI(live.index)},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){lastIndex=(lastIndex+1)%list.length;playEntry(lastIndex,0);updateUI(lastIndex)}}}})})}
+    async function loadAds(){try{const response=await fetch('ads.json?v='+Date.now(),{cache:'no-store'});const ads=await response.json();if(Array.isArray(ads)&&ads.length){const ad=ads[0];document.querySelector('#ad-box h2').textContent=ad.title||'Advertise Here';document.querySelector('#ad-box p').textContent=ad.msg||'Reach live viewers'}}catch{}}
+    function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString();}
+    setInterval(updateClock,1000);setInterval(checkLive,5000);setInterval(loadAds,30000);updateClock();checkLive();loadAds();
+  </script>
+</body>
+</html>

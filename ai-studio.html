@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Mtaani AI Studio</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orivoclass AI Studio</title>
 </head>
-<body style="background:#111;color:white;padding:20px;font-family:sans-serif;">
-<h2>Mtaani AI Studio</h2>
-<textarea id="aiText" style="width:100%;height:120px;" placeholder="Andika habari AI asome...">Habari, Mtaani TV inaendelea...</textarea>
-<br><br>
-<button onclick="testAI()" style="padding:15px 30px;background:red;color:white;border:none;border-radius:10px;width:100%;">JARIBU SAUTI + PRESENTER</button>
+<body style="background:#111;color:white;padding:20px;font-family:sans-serif">
+  <h1>Orivoclass AI Studio</h1>
+  <textarea id="aiText" style="width:100%;height:120px" placeholder="Enter the news for the AI presenter to read">Welcome to Orivoclass TV.</textarea>
+  <br><br>
+  <button onclick="testAI()" style="padding:15px 30px;background:red;color:white;border:none;border-radius:10px;width:100%">Test Voice and Presenter</button>
 
-<script src="ai-presenter.js"></script>
-<script>
-function testAI(){
-  let text = document.getElementById('aiText').value;
-  speakMtaani(text);
-}
-</script>
+  <script src="ai-presenter.js"></script>
+  <script>
+    function testAI(){
+      const text=document.getElementById('aiText').value;
+      speakOrivoclass(text);
+    }
+  </script>
 </body>
 </html>
