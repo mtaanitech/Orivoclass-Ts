@@ -1,12 +1,12 @@
 {
-  "live": false,
-  "room": "MtaaniTV-Live-Show",
-  "vdo_push": "https://vdo.ninja/?push=MtaaniTV-Live-Show&webcam&autostart",
-  "vdo_view": "https://vdo.ninja/?view=MtaaniTV-Live-Show&cleanoutput&transparent&noheader",
-  "type": "vdo-ninja",
-  "bg": "https://images.unsplash.com/photo-1494314671902-399b18174975?w=600",
-  "hostFeatured": true,
-  "guests": [],
-  "time": 1790354469639,
-  "endTime": 0
+  "live": true,
+  "type": "ai-studio",
+  "aiText": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
+  "aiTextFull": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
+  "ticker": "ORIVOCLASS TS NEWS • BREAKING • NAIROBI • GOVERNMENT ACTIONS LIVE • ORIVOCLASS TS LIVE 24/7 •",
+  "voice": "en-male",
+  "permanent": [],
+  "aiOn": true,
+  "time": 1796919726834,
+  "newsCount": 10
 }
